@@ -5330,5 +5330,52 @@
    "venta": 2250000000.0
   },
   "url": "https://duorealestate.com.co/D103"
+ },
+ "D104": {
+  "fotos": 9,
+  "notion_id": "42822d40-016d-81b0-98df-dd3e3dfa3a7b",
+  "tarjeta": {
+   "alc": 2.0,
+   "area": 91.95,
+   "ban": 3.0,
+   "canon": 0,
+   "codigo": "D104",
+   "creada": "2026-11-30",
+   "det": {
+    "amen": [],
+    "carac": [
+     "Balcón",
+     "Vista panorámica"
+    ],
+    "detalles": [
+     [
+      "Estrato",
+      "6"
+     ],
+     [
+      "Alcoba de servicio",
+      "No"
+     ]
+    ],
+    "lista": []
+   },
+   "ext": 0,
+   "foto": "/fotos/D104/8752822eea-800.jpg",
+   "ops": [
+    "Venta"
+   ],
+   "parq": 2.0,
+   "precios": [
+    [
+     "VENTA",
+     "$1.100 millones"
+    ]
+   ],
+   "sector": "El Poblado",
+   "tipo": "Apartamento",
+   "titulo": "Apartamento en El Poblado",
+   "venta": 1100000000.0
+  },
+  "url": "https://duorealestate.com.co/D104"
  }
 }
