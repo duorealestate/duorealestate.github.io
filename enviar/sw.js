@@ -1,6 +1,6 @@
 // Service worker de Enviar: la deja instalar como app y abrir sin wifi.
 // Lo escribe enviar.py en sitio/enviar/sw.js; VERSION cambia con cada publicación y borra la copia vieja.
-const VERSION = "dbb0f5aba45f";
+const VERSION = "7d9a1f94a45b";
 const PAGINA = "enviar-" + VERSION;
 const FOTOS = "enviar-fotos";
 const MAX_FOTOS = 200;
