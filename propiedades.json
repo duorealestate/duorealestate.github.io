@@ -5357,7 +5357,11 @@
       "No"
      ]
     ],
-    "lista": []
+    "lista": [
+     "Moderno · buenos espacios",
+     "Cada alcoba con su baño",
+     "Balcón · vista panorámica"
+    ]
    },
    "ext": 0,
    "foto": "/fotos/D104/8752822eea-800.jpg",
@@ -5373,7 +5377,7 @@
    ],
    "sector": "El Poblado",
    "tipo": "Apartamento",
-   "titulo": "Apartamento en El Poblado",
+   "titulo": "Moderno, con vista y cada alcoba con su baño",
    "venta": 1100000000.0
   },
   "url": "https://duorealestate.com.co/D104"
