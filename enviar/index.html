@@ -9,6 +9,9 @@
 <link rel="icon" href="/marca/favicon.png">
 <link rel="apple-touch-icon" href="/marca/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="dûo Enviar">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#435E86">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=IBM+Plex+Mono:wght@500&family=Red+Hat+Display:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -27,6 +30,10 @@ header p{margin:6px 0 0;font-size:15px;opacity:.9}
 .pin button{font:inherit;font-weight:700;padding:10px 18px;border:0;border-radius:10px;background:var(--azul);color:var(--crema)}
 .pin .err{color:#B3261E;font-size:15px;margin:8px 0 0}
 .nota{margin:12px 16px 0;font-size:14px;color:var(--tinta-suave)}
+.nota form{display:flex;gap:8px;margin-top:8px}
+.nota input{flex:1;min-width:0;font:inherit;font-size:15px;padding:9px 10px;border:1px solid var(--linea);border-radius:10px}
+.nota button{font:inherit;font-weight:700;font-size:15px;padding:9px 14px;border:0;border-radius:10px;background:var(--azul);color:var(--crema)}
+.offline{margin:0;padding:8px 16px;background:var(--azul-profundo);color:var(--crema);font-size:14px;text-align:center}
 .buscar{padding:14px 16px 4px;display:grid;gap:10px;position:sticky;top:0;background:var(--crema);z-index:4}
 .buscar input{width:100%;font:inherit;font-size:18px;padding:14px 16px;border:1px solid var(--linea);border-radius:12px;background:#fff}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
@@ -113,6 +120,7 @@ header p{margin:6px 0 0;font-size:15px;opacity:.9}
 </style>
 </head>
 <body>
+<p class="offline" id="offline" hidden>Sin conexión · ves la última copia guardada. Para editar necesitas wifi.</p>
 <header>
   <img src="/marca/logo-header.png" alt="dûo real estate">
   <p>Busca la propiedad y toca a quién se la mandas.</p>
@@ -123,7 +131,8 @@ header p{margin:6px 0 0;font-size:15px;opacity:.9}
   <form id="pinForm"><input id="pinIn" type="password" inputmode="numeric" maxlength="8" autocomplete="off" aria-label="PIN"><button>Entrar</button></form>
   <p class="err" id="pinErr" hidden>Ese no es el PIN. Intenta otra vez.</p>
 </div>
-<p class="nota" id="sinLlave" hidden>Puedes buscar por código o sector. Para buscar por nombre del edificio, abre el link de instalación que te mandó Camila.</p>
+<div class="nota" id="sinLlave" hidden>Puedes buscar por código o sector. Para buscar por nombre del edificio, pega aquí el link de instalación que te mandó Camila (solo una vez).
+  <form id="llaveForm"><input id="llaveIn" type="url" placeholder="Pega el link de instalación" autocomplete="off" aria-label="Link de instalación"><button>Listo</button></form></div>
 <div class="buscar">
   <input id="q" type="search" placeholder="Buscar: nombre, código, sector…" autocomplete="off">
 </div>
@@ -198,7 +207,16 @@ async function iniciarNombres() {
   const llave = m ? m[1] : leer("duo-llave");
   if (m) guardar("duo-llave", llave);
   if (!CIFRADO) return;
-  if (!llave) { $("sinLlave").hidden = false; return; }
+  if (!llave) {
+    $("sinLlave").hidden = false;
+    $("llaveForm").onsubmit = e => {
+      e.preventDefault();
+      const k = $("llaveIn").value.match(/k=([0-9a-f]{64})/);
+      if (!k) { $("llaveIn").value = ""; $("llaveIn").placeholder = "Ese link no trae la llave. Pégalo completo."; return; }
+      guardar("duo-llave", k[1]); $("sinLlave").hidden = true; iniciarNombres();
+    };
+    return;
+  }
   const n = leer("duo-pin") && await descifrar(llave, leer("duo-pin"));
   if (n) { NOMBRES = n; await claveEditor(llave, leer("duo-pin")); pintar(); return; }
   $("pin").hidden = false;
@@ -396,6 +414,23 @@ $("edGuardar").onclick = async () => {
 };
 pintar();
 iniciarNombres();
+
+// ---------- App instalable y sin wifi ----------
+const conexion = () => { $("offline").hidden = navigator.onLine; };
+addEventListener("online", conexion); addEventListener("offline", conexion); conexion();
+// Sin red, wa.me (una página web) no abre: se va directo a la app de WhatsApp y el mensaje sale cuando vuelva la señal.
+document.addEventListener("click", e => {
+  const a = e.target.closest && e.target.closest('a[href^="https://wa.me/"]');
+  if (!a || navigator.onLine) return;
+  e.preventDefault(); location.href = "whatsapp://send?" + a.href.split("?")[1];
+});
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  navigator.serviceWorker.register("sw.js").then(async () => {
+    const r = await navigator.serviceWorker.ready;
+    r.active && r.active.postMessage({ precargar: P.map(p => p.foto).filter(Boolean) });
+    navigator.storage && navigator.storage.persist && navigator.storage.persist();
+  }).catch(() => {});
+}
 </script>
 </body>
 </html>

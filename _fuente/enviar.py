@@ -118,3 +118,9 @@ def generar(sitio, cfg, publicadas, plantilla):
         .replace("/*EDITOR*/\"\"", json.dumps(cfg.get("url_editor", "")))
     destino.parent.mkdir(exist_ok=True)
     destino.write_text(html)
+    # App instalable y sin wifi: manifest y service worker junto a la página. La versión es la huella del HTML,
+    # así cada publicación con cambios renueva la copia guardada en los teléfonos y el Mac.
+    carpeta = Path(__file__).resolve().parent / "plantilla"
+    version = hashlib.sha1(html.encode()).hexdigest()[:12]
+    (destino.parent / "sw.js").write_text((carpeta / "enviar-sw.js").read_text().replace("/*VERSION*/", version))
+    (destino.parent / "manifest.webmanifest").write_text((carpeta / "enviar.webmanifest").read_text())
