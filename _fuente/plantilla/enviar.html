@@ -117,14 +117,46 @@ header p{margin:6px 0 0;font-size:15px;opacity:.9}
 .modal .estado{margin:14px 16px 0;font-size:15px}
 .modal .estado.mal{color:#B3261E}
 .modal .estado.bien{color:var(--verde)}
+
+/* Tarjetas compactas (1 dic. 2026): 3 por pantalla en el celular, 3 columnas en el Mac */
+header{display:flex;align-items:center;justify-content:space-between;padding:10px 16px}
+header img{width:78px}
+.subir{margin:0;padding:8px 14px;font-size:14px}
+.buscar{grid-template-columns:1fr auto;padding:10px 16px 6px}
+.buscar input{padding:12px 14px;font-size:17px}
+.bfil{font:inherit;font-weight:700;font-size:15px;padding:0 16px;border-radius:12px;border:1px solid var(--azul);background:#fff;color:var(--azul-profundo)}
+.bfil.on{background:var(--azul);color:var(--crema)}
+.filtros summary{display:none}
+.filtros:not([open]){display:none}
+.filtros .cuerpo{padding-top:14px}
+.lista{gap:10px}
+.fila{padding:10px;gap:12px;align-items:flex-start}
+.foto{position:relative;flex:none;cursor:pointer}
+.fila img{width:84px;height:84px}
+.foto input{position:absolute;opacity:0;width:1px;height:1px}
+.circ{position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:rgba(28,35,51,.35);color:transparent;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700}
+.foto input:checked+.circ{background:var(--verde);color:#fff}
+.foto input:focus-visible+.circ{outline:3px solid var(--azul);outline-offset:2px}
+.info{flex:1;min-width:0}
+.tit{font-size:17px;margin:1px 0 2px}
+.precio{font-size:16px}
+.precio .dat{display:block;font-weight:400;font-size:14px;color:var(--tinta-suave)}
+.chapa{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-family:var(--sans);font-size:12px;letter-spacing:0;font-weight:700;vertical-align:1px;background:#FBE9C6;color:#7A4B00}
+.chapa.Oferta-recibida{background:#F6D5D2;color:#8C1D18}
+.mas{flex:none;width:44px;height:44px;margin:-6px -4px 0 0;border:0;background:none;font-size:18px;color:var(--azul);cursor:pointer}
+.btns a{padding:12px 8px;font-size:16px}
+@media (min-width:900px){
+  header,.buscar,.filtros,.conteo,.lista,.nota,.pin,.offline{max-width:1100px;margin-left:auto;margin-right:auto}
+  header{border-radius:0 0 16px 16px}
+  .lista{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))}
+}
 </style>
 </head>
 <body>
 <p class="offline" id="offline" hidden>Sin conexión · ves la última copia guardada. Para editar necesitas wifi.</p>
 <header>
   <img src="/marca/logo-header.png" alt="dûo real estate">
-  <p>Busca la propiedad y toca a quién se la mandas.</p>
-  <a class="subir" href="https://canary-lodge-57e.notion.site/847b8be871f24104896286794da995f6" target="_blank" rel="noopener">➕ Subir propiedad</a>
+  <a class="subir" href="https://canary-lodge-57e.notion.site/847b8be871f24104896286794da995f6" target="_blank" rel="noopener">➕ Subir</a>
 </header>
 <div class="pin" id="pin" hidden>
   <p>Escribe el PIN para buscar también por nombre del edificio.</p>
@@ -134,7 +166,7 @@ header p{margin:6px 0 0;font-size:15px;opacity:.9}
 <div class="nota" id="sinLlave" hidden>Puedes buscar por código o sector. Para buscar por nombre del edificio, pega aquí el link de instalación que te mandó Camila (solo una vez).
   <form id="llaveForm"><input id="llaveIn" type="url" placeholder="Pega el link de instalación" autocomplete="off" aria-label="Link de instalación"><button>Listo</button></form></div>
 <div class="buscar">
-  <input id="q" type="search" placeholder="Buscar: nombre, código, sector…" autocomplete="off">
+  <input id="q" type="search" placeholder="🔍 Nombre, código o sector" autocomplete="off" aria-label="Buscar"><button class="bfil" id="bfil" type="button" aria-controls="filtros">Filtros</button>
 </div>
 <details class="filtros" id="filtros">
   <summary><span id="resumenF">Filtros</span></summary>
@@ -299,7 +331,7 @@ $("fSec").onclick = e => { const b = e.target.closest(".chip"); if (!b) return; 
 $("limpiarF").onclick = () => { op = ""; secSel.clear(); ["pDesde", "pHasta", "aDesde", "aHasta"].forEach(id => $(id).value = "");
   [...$("fOp").children].forEach((x, i) => x.setAttribute("aria-pressed", i === 0));
   [...$("fSec").children].forEach(x => x.setAttribute("aria-pressed", false)); $("tPrecio").textContent = "PRECIO (MILLONES)"; pintar(); };
-$("verF").onclick = () => { $("filtros").open = false; $("conteo").scrollIntoView({ behavior: "smooth" }); };
+$("verF").onclick = () => { $("filtros").open = false; $("bfil").classList.remove("on"); $("conteo").scrollIntoView({ behavior: "smooth" }); };
 $("q").oninput = pintar;
 const num = id => { const v = parseFloat($(id).value); return isNaN(v) ? null : v; };
 const enRango = (v, d, h) => (d === null || v >= d) && (h === null || v <= h);
@@ -321,16 +353,15 @@ function pintar() {
     return !q || coincide(q, [nombre(p), p.cod, p.tipo, p.sector, p.titulo, datos(p)].join(" "));
   });
   const nF = (op ? 1 : 0) + (secSel.size ? 1 : 0) + (num("pDesde") !== null || num("pHasta") !== null ? 1 : 0) + (num("aDesde") !== null || num("aHasta") !== null ? 1 : 0);
-  $("resumenF").textContent = nF ? `Filtros (${nF})` : "Filtros";
+  $("resumenF").textContent = $("bfil").textContent = nF ? `Filtros (${nF})` : "Filtros";
   $("conteo").textContent = vis.length + (vis.length === 1 ? " propiedad" : " propiedades");
   $("verF").textContent = vis.length === 1 ? "Ver 1 propiedad" : `Ver ${vis.length} propiedades`;
   $("lista").innerHTML = vis.length ? vis.map(p => `<div class="card${sel.has(p.cod) ? " sel" : ""}">${EDITOR && CLAVE ? `<button class="lapiz" type="button" data-editar="${esc(p.cod)}" aria-label="Editar ${esc(p.cod)}">✏️</button>` : ""}
-    <div class="fila"><img src="${esc(p.foto)}" alt="" loading="lazy">
-      <div><div class="cod">${esc(p.cod)} · ${esc(p.sector.toUpperCase())}</div>${nombre(p) ? `<div class="nom">🔒 ${esc(nombre(p))}</div>` : ""}
-      <div class="tit">${esc(p.titulo || p.tipo)}</div><div class="precio">${esc(precio(p))}</div><div class="dat">${esc(datos(p))}</div></div></div>
-    <button class="abrir" type="button" data-abrir="${esc(p.cod)}" aria-expanded="${abiertas.has(p.cod)}">${abiertas.has(p.cod) ? "Ocultar características ▴" : "Ver características ▾"}</button>
+    <div class="fila"><label class="foto"><img src="${esc(p.foto)}" alt="" loading="lazy"><input type="checkbox" data-cod="${esc(p.cod)}" ${sel.has(p.cod) ? "checked" : ""} aria-label="Marcar ${esc(p.cod)} para mandar varias juntas"><span class="circ">✓</span></label>
+      <div class="info"><div class="cod">${esc(p.cod)} · ${esc(p.sector.toUpperCase())}${p.estado && p.estado !== "Activa" ? `<span class="chapa ${esc(p.estado.replace(/ /g, "-"))}">${esc(p.estado === "Oferta recibida" ? "Con oferta" : p.estado)}</span>` : ""}</div>${nombre(p) ? `<div class="nom">🔒 ${esc(nombre(p))}</div>` : ""}
+      <div class="tit">${esc(p.titulo || p.tipo)}</div><div class="precio">${esc(precio(p))}<span class="dat">${esc(datos(p))}</span></div></div>
+      <button class="mas" type="button" data-abrir="${esc(p.cod)}" aria-label="${abiertas.has(p.cod) ? "Ocultar" : "Ver"} características" aria-expanded="${abiertas.has(p.cod)}">${abiertas.has(p.cod) ? "▴" : "▾"}</button></div>
     ${abiertas.has(p.cod) ? `<div class="det">${detalle(p)}</div>` : ""}
-    <label class="marcar"><input type="checkbox" data-cod="${esc(p.cod)}" ${sel.has(p.cod) ? "checked" : ""}> Marcar para mandar varias juntas</label>
     <div class="btns"><a class="cli" href="${esc(wa(msgCli([p])))}" target="_blank" rel="noopener">🏠 A cliente</a>
       <a href="${esc(wa(msgCol([p])))}" target="_blank" rel="noopener">🤝 A colega</a></div></div>`).join("")
     : `<p class="vacio">No encontré nada con eso. Prueba con el código (D012) o el sector.</p>`;
@@ -414,6 +445,7 @@ $("edGuardar").onclick = async () => {
 };
 pintar();
 iniciarNombres();
+$("bfil").onclick = () => { $("filtros").open = !$("filtros").open; $("bfil").classList.toggle("on", $("filtros").open); };
 
 // ---------- App instalable y sin wifi ----------
 const conexion = () => { $("offline").hidden = navigator.onLine; };

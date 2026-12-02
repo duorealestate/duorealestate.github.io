@@ -164,7 +164,8 @@ def leer_interno():
              "Periodicidad predial": per if per and per != "Por confirmar" else "",
              "Lote m²": texto(v(pr, "Área lote m²")) if tipo == "Casa" else "",
              "Características": v(pr, "Características") or [], "Amenidades": v(pr, "Amenidades unidad") or [],
-             "_id": fila["id"], "_creada": fila["created_time"][:10]}
+             "_id": fila["id"], "_creada": fila["created_time"][:10],
+             "_estado": v(pr, "Estado comercial") or ""}
         # Cuerpo con la misma forma que las fichas del catálogo: viñetas, y la descripción con la primera frase en negrita.
         cuerpo = [("texto", [["\n".join("• " + l.strip() for l in (v(pr, "Lo que tiene") or "").split("\n") if l.strip())]])]
         for i, parrafo in enumerate(x.strip() for x in re.split(r"\n\s*\n", v(pr, "Descripción pública") or "") if x.strip()):
@@ -1173,7 +1174,7 @@ def main():
         (carpeta / "index.html").write_text(pagina)
         neutras[codigo] = colega
         publicadas[codigo] = {"url": f"{CFG['url_sitio']}/{codigo}", "notion_id": p["_id"], "fotos": len(claves),
-                              "tarjeta": tarjeta}
+                              "tarjeta": tarjeta, "estado": p.get("_estado", "")}  # estado: solo para Enviar (privado)
         print(f"  {codigo} ok ({len(claves)} fotos)")
 
     if not solo:
@@ -1187,7 +1188,7 @@ def main():
             for d in fotos.iterdir():
                 if d.is_dir() and d.name not in publicadas:
                     shutil.rmtree(d)
-        (SITIO / "propiedades.json").write_text(json.dumps(publicadas, ensure_ascii=False, indent=1, sort_keys=True))
+        (SITIO / "propiedades.json").write_text(json.dumps({c: {k: x for k, x in d.items() if k != "estado"} for c, d in publicadas.items()}, ensure_ascii=False, indent=1, sort_keys=True))
 
     # Portafolio: inicio con todas las propiedades y una página por tipo.
     todas = {**anteriores, **publicadas} if solo else publicadas
