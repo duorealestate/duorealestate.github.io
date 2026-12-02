@@ -598,7 +598,7 @@ $("edGuardar").onclick = async () => {
   if (!Object.keys(campos).length && !fotosCambian) return estadoEd("No hay cambios para guardar.");
   $("edGuardar").disabled = true; estadoEd("Guardando en Notion…");
   try {
-    llenarEd(await crm({ accion: "prop_guardar", cod: ED.cod, campos, fotos: fotosCambian ? orden : undefined }));
+    llenarEd(await crm({ accion: "prop_guardar", cod: ED.cod, campos, fotos: fotosCambian ? orden : undefined, quitadas: fotosCambian ? ED.fotos.filter(f => f.fuera).map(f => f.id) : undefined }));
     estadoEd("✅ Guardado en Notion. En unos 2 minutos se ve en Enviar, la web y la página para colegas.", "bien");
   } catch (e) { estadoEd(e.message, "mal"); }
   $("edGuardar").disabled = false;
