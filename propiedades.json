@@ -5381,5 +5381,59 @@
    "venta": 1100000000.0
   },
   "url": "https://duorealestate.com.co/D104"
+ },
+ "D105": {
+  "fotos": 8,
+  "notion_id": "42a22d40-016d-81d1-a886-db882c5ffcd3",
+  "tarjeta": {
+   "alc": 3.0,
+   "area": 92.0,
+   "ban": 2.0,
+   "canon": 0,
+   "codigo": "D105",
+   "creada": "2026-12-02",
+   "det": {
+    "amen": [
+     "Zonas verdes",
+     "Portería 24 h",
+     "Salón social"
+    ],
+    "carac": [
+     "Balcón"
+    ],
+    "detalles": [
+     [
+      "Alcoba de servicio",
+      "No"
+     ],
+     [
+      "Administración",
+      "$515.000"
+     ],
+     [
+      "Predial",
+      "$3.650.000 (anual)"
+     ]
+    ],
+    "lista": []
+   },
+   "ext": 0,
+   "foto": "/fotos/D105/4be074f521-800.jpg",
+   "ops": [
+    "Venta"
+   ],
+   "parq": 2.0,
+   "precios": [
+    [
+     "VENTA",
+     "$830 millones"
+    ]
+   ],
+   "sector": "Envigado",
+   "tipo": "Apartamento",
+   "titulo": "Apartamento en Envigado",
+   "venta": 830000000.0
+  },
+  "url": "https://duorealestate.com.co/D105"
  }
 }
