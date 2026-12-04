@@ -5309,5 +5309,51 @@
    "venta": 830000000.0
   },
   "url": "https://duorealestate.com.co/D105"
+ },
+ "D106": {
+  "fotos": 11,
+  "notion_id": "42c22d40-016d-8186-80d7-eeeb1517eb48",
+  "tarjeta": {
+   "alc": 2.0,
+   "area": 203.0,
+   "ban": 3.0,
+   "canon": 0,
+   "codigo": "D106",
+   "creada": "2026-12-04",
+   "det": {
+    "amen": [],
+    "carac": [
+     "Remodelado"
+    ],
+    "detalles": [
+     [
+      "Estrato",
+      "6"
+     ],
+     [
+      "Alcoba de servicio",
+      "Sí"
+     ]
+    ],
+    "lista": []
+   },
+   "ext": 0,
+   "foto": "/fotos/D106/fbd027e90a-800.jpg",
+   "ops": [
+    "Venta"
+   ],
+   "parq": 2.0,
+   "precios": [
+    [
+     "VENTA",
+     "$2.600 millones"
+    ]
+   ],
+   "sector": "El Poblado",
+   "tipo": "",
+   "titulo": "en El Poblado",
+   "venta": 2600000000.0
+  },
+  "url": "https://duorealestate.com.co/D106"
  }
 }
