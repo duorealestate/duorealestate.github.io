@@ -5417,5 +5417,51 @@
    "venta": 3500000000.0
   },
   "url": "https://duorealestate.com.co/D108"
+ },
+ "D109": {
+  "fotos": 9,
+  "notion_id": "42c22d40-016d-81c7-ad42-f8a516246851",
+  "tarjeta": {
+   "alc": 2.0,
+   "area": 150.0,
+   "ban": 3.0,
+   "canon": 9000000.0,
+   "codigo": "D109",
+   "creada": "2026-12-04",
+   "det": {
+    "amen": [],
+    "carac": [
+     "Balcón"
+    ],
+    "detalles": [
+     [
+      "Estrato",
+      "6"
+     ],
+     [
+      "Alcoba de servicio",
+      "No"
+     ]
+    ],
+    "lista": []
+   },
+   "ext": 0,
+   "foto": "/fotos/D109/1fe4735aab-800.jpg",
+   "ops": [
+    "Alquiler"
+   ],
+   "parq": 2.0,
+   "precios": [
+    [
+     "ARRIENDO",
+     "$9.000.000 / mes"
+    ]
+   ],
+   "sector": "El Poblado",
+   "tipo": "Apartamento",
+   "titulo": "Apartamento en El Poblado",
+   "venta": 0
+  },
+  "url": "https://duorealestate.com.co/D109"
  }
 }
