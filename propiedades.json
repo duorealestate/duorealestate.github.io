@@ -5355,5 +5355,67 @@
    "venta": 2600000000.0
   },
   "url": "https://duorealestate.com.co/D106"
+ },
+ "D108": {
+  "fotos": 10,
+  "notion_id": "42c22d40-016d-8100-aec4-c895c33a729f",
+  "tarjeta": {
+   "alc": 3.0,
+   "area": 335.0,
+   "ban": 4.0,
+   "canon": 0,
+   "codigo": "D108",
+   "creada": "2026-12-04",
+   "det": {
+    "amen": [
+     "Piscina",
+     "Gimnasio",
+     "Zona infantil",
+     "Zonas verdes",
+     "Salón social",
+     "Portería 24 h"
+    ],
+    "carac": [
+     "Jardín privado",
+     "Remodelado"
+    ],
+    "detalles": [
+     [
+      "Estrato",
+      "6"
+     ],
+     [
+      "Alcoba de servicio",
+      "Sí"
+     ],
+     [
+      "Administración",
+      "$3.000.000"
+     ],
+     [
+      "Predial",
+      "$5.091.000 (trimestral)"
+     ]
+    ],
+    "lista": []
+   },
+   "ext": 0,
+   "foto": "/fotos/D108/243bd1bf5b-800.jpg",
+   "ops": [
+    "Venta"
+   ],
+   "parq": 3.0,
+   "precios": [
+    [
+     "VENTA",
+     "$3.500 millones"
+    ]
+   ],
+   "sector": "El Poblado",
+   "tipo": "Apartamento",
+   "titulo": "Apartamento en El Poblado",
+   "venta": 3500000000.0
+  },
+  "url": "https://duorealestate.com.co/D108"
  }
 }
