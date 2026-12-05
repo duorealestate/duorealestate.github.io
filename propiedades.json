@@ -5335,7 +5335,11 @@
       "Sí"
      ]
     ],
-    "lista": []
+    "lista": [
+     "Remodelado · acabados muy bonitos",
+     "Piso de madera estructurada · cocina en piedra",
+     "Espacios amplios e integrados · habitación de servicio"
+    ]
    },
    "ext": 0,
    "foto": "/fotos/D106/fbd027e90a-800.jpg",
@@ -5350,8 +5354,8 @@
     ]
    ],
    "sector": "El Poblado",
-   "tipo": "",
-   "titulo": "en El Poblado",
+   "tipo": "Apartamento",
+   "titulo": "Remodelado y lleno de luz en El Tesoro",
    "venta": 2600000000.0
   },
   "url": "https://duorealestate.com.co/D106"
@@ -5397,7 +5401,12 @@
       "$5.091.000 (trimestral)"
      ]
     ],
-    "lista": []
+    "lista": [
+     "Cada alcoba con su baño · walk-in clóset en la principal",
+     "Diseño con toques industriales · jardín privado · remodelado",
+     "Sector tranquilo y lleno de verde",
+     "Piscina · gimnasio · zona infantil · salón social · portería 24 horas"
+    ]
    },
    "ext": 0,
    "foto": "/fotos/D108/64209debdc-800.jpg",
@@ -5413,7 +5422,7 @@
    ],
    "sector": "El Poblado",
    "tipo": "Apartamento",
-   "titulo": "Apartamento en El Poblado",
+   "titulo": "Techos altos y espacios amplios rodeados de verde",
    "venta": 3500000000.0
   },
   "url": "https://duorealestate.com.co/D108"
@@ -5443,7 +5452,12 @@
       "No"
      ]
     ],
-    "lista": []
+    "lista": [
+     "Piso alto · edificio tipo boutique",
+     "Cada alcoba con su baño y vestier",
+     "Cocina abierta · salón · balcón",
+     "Sector tranquilo en El Campestre"
+    ]
    },
    "ext": 0,
    "foto": "/fotos/D109/7335aff584-800.jpg",
@@ -5459,7 +5473,7 @@
    ],
    "sector": "El Poblado",
    "tipo": "Apartamento",
-   "titulo": "Apartamento en El Poblado",
+   "titulo": "Piso alto en un edificio boutique del Campestre",
    "venta": 0
   },
   "url": "https://duorealestate.com.co/D109"
