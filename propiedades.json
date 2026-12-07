@@ -899,69 +899,6 @@
   },
   "url": "https://duorealestate.com.co/D018"
  },
- "D020": {
-  "fotos": 10,
-  "notion_id": "3ce22d40-016d-801f-adb3-d5f952460b1b",
-  "tarjeta": {
-   "alc": 3.0,
-   "area": 295.0,
-   "ban": 5.0,
-   "canon": 0,
-   "codigo": "D020",
-   "creada": "2026-09-01",
-   "det": {
-    "amen": [
-     "Zona infantil"
-    ],
-    "carac": [
-     "Cuarto útil",
-     "Estudio",
-     "Terraza"
-    ],
-    "detalles": [
-     [
-      "Estrato",
-      "6"
-     ],
-     [
-      "Alcoba de servicio",
-      "Sí"
-     ],
-     [
-      "Administración",
-      "$2.193.000"
-     ],
-     [
-      "Predial",
-      "$2.900.000 (trimestral)"
-     ]
-    ],
-    "lista": [
-     "Estudio · alcoba de servicio · cuarto útil",
-     "Gran salón · terraza cubierta",
-     "Edificio de una sola torre, remodelado",
-     "Zona infantil"
-    ]
-   },
-   "ext": 0,
-   "foto": "/fotos/D020/9c2b3975cc-800.jpg",
-   "ops": [
-    "Venta"
-   ],
-   "parq": 2.0,
-   "precios": [
-    [
-     "VENTA",
-     "$2.400 millones"
-    ]
-   ],
-   "sector": "El Poblado",
-   "tipo": "Apartamento",
-   "titulo": "295 m² en un edificio clásico de una sola torre",
-   "venta": 2400000000.0
-  },
-  "url": "https://duorealestate.com.co/D020"
- },
  "D021": {
   "fotos": 10,
   "notion_id": "3ce22d40-016d-80a6-8350-cee60a05e389",
