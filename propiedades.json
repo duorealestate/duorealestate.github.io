@@ -5335,5 +5335,59 @@
    "venta": 960000000.0
   },
   "url": "https://duorealestate.com.co/D111"
+ },
+ "D112": {
+  "fotos": 7,
+  "notion_id": "43222d40-016d-815d-9b50-f69650bbdf00",
+  "tarjeta": {
+   "alc": 2.0,
+   "area": 147.0,
+   "ban": 2.0,
+   "canon": 0,
+   "codigo": "D112",
+   "creada": "2026-12-10",
+   "det": {
+    "amen": [
+     "Salón social",
+     "Portería 24 h"
+    ],
+    "carac": [
+     "Balcón",
+     "Vista panorámica"
+    ],
+    "detalles": [
+     [
+      "Alcoba de servicio",
+      "No"
+     ],
+     [
+      "Administración",
+      "$1.212.000"
+     ],
+     [
+      "Predial",
+      "$5.289.000 (anual)"
+     ]
+    ],
+    "lista": []
+   },
+   "ext": 0,
+   "foto": "/fotos/D112/555df6338d-800.jpg",
+   "ops": [
+    "Venta"
+   ],
+   "parq": 2.0,
+   "precios": [
+    [
+     "VENTA",
+     "$1.450 millones"
+    ]
+   ],
+   "sector": "El Poblado",
+   "tipo": "Apartamento",
+   "titulo": "Apartamento en El Poblado",
+   "venta": 1450000000.0
+  },
+  "url": "https://duorealestate.com.co/D112"
  }
 }
