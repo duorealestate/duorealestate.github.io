@@ -1681,65 +1681,6 @@
   },
   "url": "https://duorealestate.com.co/D042"
  },
- "D044": {
-  "fotos": 10,
-  "notion_id": "3ce22d40-016d-802e-8bea-f205ea1eb4d3",
-  "tarjeta": {
-   "alc": 2.0,
-   "area": 130.0,
-   "ban": 3.0,
-   "canon": 8500000.0,
-   "codigo": "D044",
-   "creada": "2026-09-01",
-   "det": {
-    "amen": [
-     "Gimnasio",
-     "Zona infantil",
-     "Zonas verdes"
-    ],
-    "carac": [
-     "Balcón",
-     "Cuarto útil",
-     "Estudio",
-     "Vista panorámica"
-    ],
-    "detalles": [
-     [
-      "Estrato",
-      "6"
-     ],
-     [
-      "Alcoba de servicio",
-      "No"
-     ]
-    ],
-    "lista": [
-     "Principal con dos vestieres",
-     "Sala de TV · biblioteca · cuarto útil",
-     "Balcón con vista",
-     "Gimnasio, zona infantil y zonas verdes",
-     "Contrato mínimo de 1 año"
-    ]
-   },
-   "ext": 0,
-   "foto": "/fotos/D044/69bedb1e0b-800.jpg",
-   "ops": [
-    "Alquiler"
-   ],
-   "parq": 2.0,
-   "precios": [
-    [
-     "ARRIENDO",
-     "$8.500.000 / mes"
-    ]
-   ],
-   "sector": "El Poblado",
-   "tipo": "Apartamento",
-   "titulo": "Principal con dos vestieres, para arrendar",
-   "venta": 0
-  },
-  "url": "https://duorealestate.com.co/D044"
- },
  "D045": {
   "fotos": 10,
   "notion_id": "3ce22d40-016d-8054-8ec0-cac21f6a2e27",
@@ -4018,63 +3959,6 @@
    "venta": 1990000000.0
   },
   "url": "https://duorealestate.com.co/D085"
- },
- "D086": {
-  "fotos": 6,
-  "notion_id": "40922d40-016d-813e-a45e-e0f3a12dfb37",
-  "tarjeta": {
-   "alc": 2.0,
-   "area": 130.0,
-   "ban": 3.0,
-   "canon": 8000000.0,
-   "codigo": "D086",
-   "creada": "2026-10-30",
-   "det": {
-    "amen": [
-     "Salón social",
-     "Portería 24 h",
-     "Gimnasio",
-     "Zona infantil"
-    ],
-    "carac": [
-     "Balcón",
-     "Estudio",
-     "Vista panorámica"
-    ],
-    "detalles": [
-     [
-      "Estrato",
-      "6"
-     ],
-     [
-      "Alcoba de servicio",
-      "Sí"
-     ]
-    ],
-    "lista": [
-     "Balcón amplio con vista panorámica · estudio",
-     "Habitación de servicio",
-     "Gimnasio · zona infantil · salón social · portería 24 horas"
-    ]
-   },
-   "ext": 0,
-   "foto": "/fotos/D086/0fcabcaaa9-800.jpg",
-   "ops": [
-    "Alquiler"
-   ],
-   "parq": 2.0,
-   "precios": [
-    [
-     "ARRIENDO",
-     "$8.000.000 / mes"
-    ]
-   ],
-   "sector": "El Poblado",
-   "tipo": "Apartamento",
-   "titulo": "Balcón amplio con una vista hermosa",
-   "venta": 0
-  },
-  "url": "https://duorealestate.com.co/D086"
  },
  "D087": {
   "fotos": 4,
