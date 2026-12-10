@@ -5488,5 +5488,53 @@
    "venta": 0
   },
   "url": "https://duorealestate.com.co/D114"
+ },
+ "D115": {
+  "fotos": 14,
+  "notion_id": "43222d40-016d-8136-ad48-c35101257dde",
+  "tarjeta": {
+   "alc": 0,
+   "area": 218.72,
+   "ban": 0,
+   "canon": 0,
+   "codigo": "D115",
+   "creada": "2026-12-10",
+   "det": {
+    "amen": [],
+    "carac": [
+     "Terraza",
+     "Chimenea",
+     "Jardín privado"
+    ],
+    "detalles": [
+     [
+      "Administración",
+      "$1.090.000"
+     ],
+     [
+      "Predial",
+      "$2.180.941 (trimestral)"
+     ]
+    ],
+    "lista": []
+   },
+   "ext": 180.0,
+   "foto": "/fotos/D115/bb53c938b0-800.jpg",
+   "ops": [
+    "Venta"
+   ],
+   "parq": 0,
+   "precios": [
+    [
+     "VENTA",
+     "$2.490 millones"
+    ]
+   ],
+   "sector": "",
+   "tipo": "Casa",
+   "titulo": "Casa",
+   "venta": 2490000000.0
+  },
+  "url": "https://duorealestate.com.co/D115"
  }
 }
