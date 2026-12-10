@@ -5439,5 +5439,54 @@
    "venta": 1690000000.0
   },
   "url": "https://duorealestate.com.co/D113"
+ },
+ "D114": {
+  "fotos": 7,
+  "notion_id": "43222d40-016d-818c-b17b-fd1390ab8b3a",
+  "tarjeta": {
+   "alc": 2.0,
+   "area": 135.0,
+   "ban": 3.0,
+   "canon": 7500000.0,
+   "codigo": "D114",
+   "creada": "2026-12-10",
+   "det": {
+    "amen": [
+     "Portería 24 h",
+     "Salón social",
+     "Zona infantil",
+     "Piscina",
+     "Gimnasio"
+    ],
+    "carac": [
+     "Balcón",
+     "Vista panorámica"
+    ],
+    "detalles": [
+     [
+      "Alcoba de servicio",
+      "Sí"
+     ]
+    ],
+    "lista": []
+   },
+   "ext": 0,
+   "foto": "/fotos/D114/7d7048a103-800.jpg",
+   "ops": [
+    "Alquiler"
+   ],
+   "parq": 2.0,
+   "precios": [
+    [
+     "ARRIENDO",
+     "$7.500.000 / mes"
+    ]
+   ],
+   "sector": "El Poblado",
+   "tipo": "Apartamento",
+   "titulo": "Apartamento en El Poblado",
+   "venta": 0
+  },
+  "url": "https://duorealestate.com.co/D114"
  }
 }
