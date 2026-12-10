@@ -334,68 +334,6 @@
   },
   "url": "https://duorealestate.com.co/D006"
  },
- "D009": {
-  "fotos": 10,
-  "notion_id": "3ce22d40-016d-80c4-9854-f84142e20865",
-  "tarjeta": {
-   "alc": 3.0,
-   "area": 323.0,
-   "ban": 5.0,
-   "canon": 0,
-   "codigo": "D009",
-   "creada": "2026-09-01",
-   "det": {
-    "amen": [
-     "Zona infantil",
-     "Zonas verdes"
-    ],
-    "carac": [
-     "Balcón",
-     "Cuarto útil",
-     "Estudio",
-     "Vista panorámica"
-    ],
-    "detalles": [
-     [
-      "Estrato",
-      "6"
-     ],
-     [
-      "Alcoba de servicio",
-      "Sí"
-     ],
-     [
-      "Administración",
-      "$1.300.000"
-     ]
-    ],
-    "lista": [
-     "Dos niveles",
-     "Estudio · alcoba de servicio · cuarto útil",
-     "Jardín con cascada de piedra",
-     "Balcón con vista",
-     "Zona infantil y zonas verdes"
-    ]
-   },
-   "ext": 0,
-   "foto": "/fotos/D009/6678bc0c76-800.jpg",
-   "ops": [
-    "Venta"
-   ],
-   "parq": 3.0,
-   "precios": [
-    [
-     "VENTA",
-     "$3.000 millones"
-    ]
-   ],
-   "sector": "El Poblado",
-   "tipo": "Casa",
-   "titulo": "Una cascada de piedra en tu jardín",
-   "venta": 3000000000.0
-  },
-  "url": "https://duorealestate.com.co/D009"
- },
  "D010": {
   "fotos": 10,
   "notion_id": "3ce22d40-016d-80a3-bff0-c5c1f8393d76",
