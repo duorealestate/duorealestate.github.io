@@ -5414,5 +5414,56 @@
    "venta": 0
   },
   "url": "https://duorealestate.com.co/D109"
+ },
+ "D110": {
+  "fotos": 13,
+  "notion_id": "43222d40-016d-81a7-8b01-d131b2c21b7a",
+  "tarjeta": {
+   "alc": 4.0,
+   "area": 426.0,
+   "ban": 5.0,
+   "canon": 0,
+   "codigo": "D110",
+   "creada": "2026-12-10",
+   "det": {
+    "amen": [
+     "Portería 24 h",
+     "Salón social",
+     "Zonas verdes",
+     "Cancha",
+     "Gimnasio"
+    ],
+    "carac": [
+     "Balcón",
+     "Estudio",
+     "Remodelado",
+     "Domótica"
+    ],
+    "detalles": [
+     [
+      "Alcoba de servicio",
+      "Sí"
+     ]
+    ],
+    "lista": []
+   },
+   "ext": 0,
+   "foto": "/fotos/D110/bfcf08e0d4-800.jpg",
+   "ops": [
+    "Venta"
+   ],
+   "parq": 3.0,
+   "precios": [
+    [
+     "VENTA",
+     "$4.100 millones"
+    ]
+   ],
+   "sector": "El Poblado",
+   "tipo": "Apartamento",
+   "titulo": "Apartamento en El Poblado",
+   "venta": 4100000000.0
+  },
+  "url": "https://duorealestate.com.co/D110"
  }
 }
