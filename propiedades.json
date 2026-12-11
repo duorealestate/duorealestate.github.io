@@ -528,7 +528,7 @@
    "alc": 3.0,
    "area": 540.0,
    "ban": 4.0,
-   "canon": 35000000.0,
+   "canon": 30000000.0,
    "codigo": "D013",
    "creada": "2026-09-01",
    "det": {
@@ -584,7 +584,7 @@
     ],
     [
      "ARRIENDO",
-     "$35.000.000 / mes"
+     "$30.000.000 / mes"
     ]
    ],
    "sector": "Alto de las Palmas",
