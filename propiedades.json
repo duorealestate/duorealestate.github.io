@@ -573,13 +573,18 @@
    "ext": 0,
    "foto": "/fotos/D013/3dffde613c-800.jpg",
    "ops": [
-    "Venta"
+    "Venta",
+    "Alquiler"
    ],
    "parq": 8.0,
    "precios": [
     [
      "VENTA",
      "$5.100 millones"
+    ],
+    [
+     "ARRIENDO",
+     "$35.000.000 / mes"
     ]
    ],
    "sector": "Alto de las Palmas",
