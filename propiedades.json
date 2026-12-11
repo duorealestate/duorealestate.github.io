@@ -5617,5 +5617,52 @@
    "venta": 1283000000.0
   },
   "url": "https://duorealestate.com.co/D116"
+ },
+ "D117": {
+  "fotos": 33,
+  "notion_id": "43322d40-016d-811e-9a59-faf02ffe6954",
+  "tarjeta": {
+   "alc": 2.0,
+   "area": 0,
+   "ban": 3.0,
+   "canon": 0,
+   "codigo": "D117",
+   "creada": "2026-12-11",
+   "det": {
+    "amen": [],
+    "carac": [
+     "Balcón",
+     "Cuarto útil"
+    ],
+    "detalles": [
+     [
+      "Administración",
+      "$2.400.000"
+     ]
+    ],
+    "lista": [
+     "Balcón · Cocina con isla",
+     "Vestieres · Baño social · Zona de ropas",
+     "Cuarto útil de 4,58 m² · Amoblamiento completo"
+    ]
+   },
+   "ext": 0,
+   "foto": "/fotos/D117/5a28ef0d49-800.jpg",
+   "ops": [
+    "Venta"
+   ],
+   "parq": 2.0,
+   "precios": [
+    [
+     "VENTA",
+     "$2.180 millones"
+    ]
+   ],
+   "sector": "El Poblado",
+   "tipo": "Apartamento",
+   "titulo": "Apartamento amoblado con balcón y cocina con isla",
+   "venta": 2180000000.0
+  },
+  "url": "https://duorealestate.com.co/D117"
  }
 }
