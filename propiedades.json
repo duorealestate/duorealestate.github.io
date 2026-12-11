@@ -5267,7 +5267,13 @@
       "Sí"
      ]
     ],
-    "lista": []
+    "lista": [
+     "Espacios muy amplios · remodelado · domótica",
+     "Cada alcoba con su baño y walk-in clóset",
+     "Balcón amplio · estudio · habitación de servicio",
+     "A cinco minutos de Oviedo",
+     "Gimnasio · cancha · zonas verdes · salón social · portería 24 horas"
+    ]
    },
    "ext": 0,
    "foto": "/fotos/D110/bfcf08e0d4-800.jpg",
@@ -5283,7 +5289,7 @@
    ],
    "sector": "El Poblado",
    "tipo": "Apartamento",
-   "titulo": "Apartamento en El Poblado",
+   "titulo": "Espacios enormes y cada alcoba con su baño",
    "venta": 4100000000.0
   },
   "url": "https://duorealestate.com.co/D110"
@@ -5315,7 +5321,12 @@
       "Sí"
      ]
     ],
-    "lista": []
+    "lista": [
+     "Muy buenos espacios · balcón",
+     "Habitación de servicio · cuarto útil",
+     "Salida fácil a Las Palmas",
+     "Piscina · zonas verdes · salón social · portería 24 horas"
+    ]
    },
    "ext": 0,
    "foto": "/fotos/D111/d8928b21bd-800.jpg",
@@ -5331,7 +5342,7 @@
    ],
    "sector": "Castropol",
    "tipo": "Apartamento",
-   "titulo": "Apartamento en Castropol",
+   "titulo": "Buenos espacios y salida fácil a Las Palmas",
    "venta": 960000000.0
   },
   "url": "https://duorealestate.com.co/D111"
@@ -5369,7 +5380,12 @@
       "$5.289.000 (anual)"
      ]
     ],
-    "lista": []
+    "lista": [
+     "Muy amplio · mucha luz natural",
+     "Bien distribuido · balcón con vista panorámica",
+     "Sector de San Lucas, muy apetecido",
+     "Salón social · portería 24 horas"
+    ]
    },
    "ext": 0,
    "foto": "/fotos/D112/555df6338d-800.jpg",
@@ -5385,7 +5401,7 @@
    ],
    "sector": "El Poblado",
    "tipo": "Apartamento",
-   "titulo": "Apartamento en El Poblado",
+   "titulo": "Amplio, muy iluminado y bien distribuido",
    "venta": 1450000000.0
   },
   "url": "https://duorealestate.com.co/D112"
@@ -5419,7 +5435,13 @@
       "No"
      ]
     ],
-    "lista": []
+    "lista": [
+     "Dúplex moderno · remodelado",
+     "Cocina abierta · acabados muy lindos",
+     "Terraza · cuarto útil",
+     "Parte alta de El Poblado",
+     "Gimnasio · BBQ · salón social · portería 24 horas"
+    ]
    },
    "ext": 0,
    "foto": "/fotos/D113/bc4b46a530-800.jpg",
@@ -5435,7 +5457,7 @@
    ],
    "sector": "El Poblado",
    "tipo": "Apartamento",
-   "titulo": "Apartamento en El Poblado",
+   "titulo": "Dúplex moderno con terraza en la parte alta",
    "venta": 1690000000.0
   },
   "url": "https://duorealestate.com.co/D113"
@@ -5468,7 +5490,12 @@
       "Sí"
      ]
     ],
-    "lista": []
+    "lista": [
+     "Muy buenos espacios · habitación de servicio",
+     "Balcón con vista panorámica",
+     "Cerca de La Frontera",
+     "Piscina · gimnasio · zona infantil · salón social · portería 24 horas"
+    ]
    },
    "ext": 0,
    "foto": "/fotos/D114/7d7048a103-800.jpg",
@@ -5484,7 +5511,7 @@
    ],
    "sector": "El Poblado",
    "tipo": "Apartamento",
-   "titulo": "Apartamento en El Poblado",
+   "titulo": "Muy buenos espacios y balcón con vista",
    "venta": 0
   },
   "url": "https://duorealestate.com.co/D114"
@@ -5516,7 +5543,10 @@
       "$2.180.941 (trimestral)"
      ]
     ],
-    "lista": []
+    "lista": [
+     "Jardín privado · terraza",
+     "Chimenea"
+    ]
    },
    "ext": 180.0,
    "foto": "/fotos/D115/bb53c938b0-800.jpg",
@@ -5532,7 +5562,7 @@
    ],
    "sector": "",
    "tipo": "Casa",
-   "titulo": "Casa",
+   "titulo": "Casa con jardín, terraza y chimenea",
    "venta": 2490000000.0
   },
   "url": "https://duorealestate.com.co/D115"
