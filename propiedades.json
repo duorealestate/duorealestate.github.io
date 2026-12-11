@@ -5571,5 +5571,46 @@
    "venta": 2490000000.0
   },
   "url": "https://duorealestate.com.co/D115"
+ },
+ "D116": {
+  "fotos": 6,
+  "notion_id": "43322d40-016d-81bb-9686-f0452b29d90a",
+  "tarjeta": {
+   "alc": 2.0,
+   "area": 0,
+   "ban": 2.0,
+   "canon": 0,
+   "codigo": "D116",
+   "creada": "2026-12-11",
+   "det": {
+    "amen": [],
+    "carac": [
+     "Balcón",
+     "Cuarto útil"
+    ],
+    "detalles": [],
+    "lista": [
+     "Balcón · Vista al norte",
+     "Acabados en tonos oscuros · Cuarto útil de 3,05 m²"
+    ]
+   },
+   "ext": 0,
+   "foto": "/fotos/D116/5a063f03d2-800.jpg",
+   "ops": [
+    "Venta"
+   ],
+   "parq": 2.0,
+   "precios": [
+    [
+     "VENTA",
+     "$1.283,7 millones"
+    ]
+   ],
+   "sector": "El Poblado",
+   "tipo": "Apartamento",
+   "titulo": "Apartamento con balcón y vista al norte",
+   "venta": 1283729213.0
+  },
+  "url": "https://duorealestate.com.co/D116"
  }
 }
