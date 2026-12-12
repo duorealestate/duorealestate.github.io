@@ -5525,9 +5525,9 @@
   "fotos": 14,
   "notion_id": "43222d40-016d-8136-ad48-c35101257dde",
   "tarjeta": {
-   "alc": 0,
+   "alc": 3.0,
    "area": 218.72,
-   "ban": 0,
+   "ban": 4.0,
    "canon": 0,
    "codigo": "D115",
    "creada": "2026-12-10",
@@ -5539,6 +5539,14 @@
      "Jardín privado"
     ],
     "detalles": [
+     [
+      "Estrato",
+      "6"
+     ],
+     [
+      "Alcoba de servicio",
+      "Sí"
+     ],
      [
       "Administración",
       "$1.090.000"
@@ -5558,7 +5566,7 @@
    "ops": [
     "Venta"
    ],
-   "parq": 0,
+   "parq": 2.0,
    "precios": [
     [
      "VENTA",
