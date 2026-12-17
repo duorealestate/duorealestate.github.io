@@ -605,16 +605,31 @@ $("edGuardar").onclick = async () => {
 };
 // ---------- CRM: Hoy, Clientes y Oportunidades (Worker aparte "crm-duo"; sin PIN no se ve ningún cliente) ----------
 const CRM = "https://crm-duo.camila-duorealestate.workers.dev";
-const ETAPAS_ACT = ["Nuevo", "Opciones enviadas", "Visita agendada", "Visitó", "Oferta"];
-const ETAPAS_TODAS = [...ETAPAS_ACT, "En pausa", "Ya compró", "Negocio cerrado"];
+const ETAPAS_ACT = ["Por calificar", "Buscando", "Visitando", "Le gustó una", "Negociando", "Cerrando"];
+const ETAPAS_TODAS = [...ETAPAS_ACT, "Ganado", "En pausa", "Perdido"];
+// Etapas de antes del 16 dic. 2026: se muestran con su nombre nuevo.
+const VIEJA = { "Nuevo": "Por calificar", "Opciones enviadas": "Buscando", "Visita agendada": "Visitando", "Visitó": "Visitando", "Oferta": "Negociando", "Negocio cerrado": "Ganado", "Ya compró": "Perdido" };
 // Si todo lo que busca es arriendo, "Ya compró" se muestra como "Ya arrendó" (en Notion es la misma etapa).
 const esArriendo = c => !!(c && c.reqs.length && c.reqs.every(r => r.operacion.length && r.operacion.every(o => o === "Arriendo")));
-const etq = (e, c) => e === "Ya compró" ? (c ? (esArriendo(c) ? "Ya arrendó" : "Ya compró") : "Ya compró / arrendó") : e;
+const etq = e => e;
 const ETAPAS_COLE = ["Visita agendada", "Visitó", "Propuesta esperada", "Propuesta recibida", "Negociación", "Ganada", "Perdida"];
-const MOTIVOS = ["Con otra asesora", "Directo con el propietario", "Por precio", "Por zona", "Otro"];
+const MOTIVOS = ["Con otra asesora", "Directo con el propietario", "Por precio", "Por zona", "No responde", "No califica", "Prueba o duplicado", "Otro"];
 const PAUSAS = ["No responde", "Depende de vender", "Se enfrió", "Presupuesto", "Lo está pensando", "Otro"];
 // Días máximos en cada etapa antes de avisar que el cliente está quieto.
-const LIMITE = { "Nuevo": 1, "Opciones enviadas": 7, "Visitó": 5, "Oferta": 7 };
+const LIMITE = { "Por calificar": 1, "Buscando": 7, "Visitando": 5, "Le gustó una": 3, "Negociando": 3, "Cerrando": 15 };
+// Comisión de dûo: venta 3 %, venta con colega 1,5 %, arriendo 1 canon. Valor: la oferta, si no el precio de la que le gustó, si no su tope.
+function plata(c) {
+  const r = c.reqs.find(reqAbierto) || c.reqs[0], arr = !!(r && r.operacion.length && r.operacion.every(o => o === "Arriendo"));
+  const vivas = c.pres.filter(p => p.estado !== "Descartada");
+  const neg = vivas.find(p => p.estado === "Oferta") || vivas.find(p => p.reaccion === "😍 Le encantó") || vivas.find(p => p.reaccion === "👍 Le interesa" && p.estado === "Visitó");
+  let valor = 0, colega = false;
+  if (neg) { colega = !!neg.colega; const p = P.find(x => x.cod === neg.cod); valor = neg.oferta || (p ? (arr ? p.canon : p.venta) : 0) || 0; }
+  if (!valor && r) { valor = r.max || 0; colega = false; }
+  if (!valor) return null;
+  return { valor, arr, colega, com: arr ? valor : valor * (colega ? 0.015 : 0.03) };
+}
+const sumaCom = xs => xs.reduce((t, c) => t + ((plata(c) || {}).com || 0), 0);
+const salud = c => !(activo(c) || c.etapa === "En pausa") ? "" : !c.fecha ? "⚪" : c.fecha < HOY ? "🔴" : c.fecha === HOY ? "🟡" : "🟢";
 let HIST = {}, DESC = [];
 // "2000", "2.000" o "2000000000" son lo mismo: 2.000 millones. Menos de 100.000 se toma como millones.
 const aPesos = v => { const n = Number(String(v || "").replace(/[^\d.,]/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")); return !n ? 0 : n < 1e5 ? Math.round(n * 1e6) : Math.round(n); };
@@ -625,7 +640,7 @@ const descartado = (req, cod) => DESC.some(x => x.req === req && x.cod === cod);
 const enEtapa = c => dias(c.desde || c.ultimo || c.creado || HOY, HOY);
 const quieto = c => activo(c) && LIMITE[c.etapa] && enEtapa(c) > LIMITE[c.etapa];
 const NIV = ["Compatible", "Revisar", "Por encima del tope"];
-let C = [], COLE = [], PROPS = {}, AVISOS = [], HOY = "", vista = "hoy", etapaVe = "Nuevo", sub = "pipe", opVe = "cli", FICHA = null, MANDAR = null, PEND = null, cargado = 0;
+let C = [], COLE = [], PROPS = {}, AVISOS = [], HOY = "", vista = "hoy", etapaVe = "Por calificar", sub = "pipe", opVe = "cli", FICHA = null, MANDAR = null, PEND = null, cargado = 0;
 let M = { porCli: {}, porProp: {}, faltan: [] };
 async function crm(cuerpo) {
   const r = await fetch(CRM, { method: "POST", headers: { "Content-Type": "application/json", "X-Clave": CLAVE }, body: JSON.stringify(cuerpo) })
@@ -701,25 +716,26 @@ const cuentaTxt = id => { const [a, b, t] = cuenta(id); return [a && `${a} compa
 function mensaje(c) {
   const n = pila(c);
   if (c.etapa === "En pausa") return `¡Hola, ${n}! 💙 ¿Cómo vas? Nos acordamos de ti porque salió algo nuevo que te puede servir: `;
-  if (c.etapa === "Nuevo") return `¡Hola, ${n}! 💙 Te escribimos de Dûo. Cuéntanos qué estás buscando y te mandamos opciones.`;
-  if (c.etapa === "Visita agendada") return `¡Hola, ${n}! 💙 Te escribimos para confirmar la visita.`;
-  if (c.etapa === "Visitó") return `¡Hola, ${n}! 💙 ¿Qué te pareció lo que vimos? Nos encantaría saber cómo te sentiste.`;
-  if (c.etapa === "Oferta") return `¡Hola, ${n}! 💙 Te escribimos con novedades de tu oferta.`;
+  if (c.etapa === "Por calificar") return `¡Hola, ${n}! 💙 Te escribimos de Dûo. Cuéntanos qué estás buscando y te mandamos opciones.`;
+  if (c.etapa === "Visitando") return `¡Hola, ${n}! 💙 ¿Qué te pareció lo que vimos? Nos encantaría saber cómo te sentiste.`;
+  if (c.etapa === "Le gustó una") return `¡Hola, ${n}! 💙 ¿Cómo vas con la que te gustó? Si quieres la volvemos a ver o te ayudamos con los números.`;
+  if (c.etapa === "Negociando") return `¡Hola, ${n}! 💙 Te escribimos con novedades de tu oferta.`;
+  if (c.etapa === "Cerrando") return `¡Hola, ${n}! 💙 Te escribimos para contarte cómo va el papeleo.`;
   if (c.intentos >= 2) return `Hola, ${n}. No te insistimos más por ahora; cuando quieras retomamos 💙`;
   if (c.intentos === 1) return `¡Hola, ${n}! ¿Alcanzaste a ver las opciones? 💙`;
   return `¡Hola, ${n}! 💙 ¿Qué te parecieron las opciones que te mandamos? ¿Cuál te gustaría conocer?`;
 }
 
 // ---------- Tarjetas ----------
-const selEtapa = c => `<label class="mv">Etapa<select data-mv="${c.id}">${ETAPAS_TODAS.filter(x => x !== "Negocio cerrado" || c.etapa === x).map(x => `<option value="${x}"${x === c.etapa ? " selected" : ""}>${etq(x, c)}</option>`).join("")}</select></label>`;
+const selEtapa = c => `<label class="mv">Etapa<select data-mv="${c.id}">${ETAPAS_TODAS.map(x => `<option value="${x}"${x === c.etapa ? " selected" : ""}>${etq(x, c)}</option>`).join("")}</select></label>`;
 function tarjetaCli(c, conEtapa) {
   const v = c.fecha ? dias(c.fecha, HOY) : 0, q = quieto(c), frio = !q && activo(c) && c.ultimo && dias(c.ultimo, HOY) > 7, n = opciones(c.id).length;
-  return `<div class="cli-card"><button class="cli-b" type="button" data-cli="${c.id}"><b>${esc(c.nombre)}</b>
-    <span class="cli-et">${esc(etq(c.etapa, c) || "Sin etapa")}</span><span>${esc(c.paso || "Sin próximo paso")}</span>
+  return `<div class="cli-card"><button class="cli-b" type="button" data-cli="${c.id}"><b>${salud(c)} ${esc(c.nombre)}</b>
+    <span class="cli-et">${esc(etq(c.etapa, c) || "Sin etapa")}${(x => x && activo(c) ? ` · 💰 ${COP(x.com)} posible` : "")(plata(c))}</span><span>${esc(c.paso || "Sin próximo paso")}</span>
     <span class="${v > 0 ? "tarde" : ""}">${c.fecha ? (v > 0 ? `Vencido hace ${v} día${v === 1 ? "" : "s"}` : v === 0 ? "Hoy" : fCorta(c.fecha)) : "Sin fecha"}${c.ultimo ? ` · último contacto ${fCorta(c.ultimo)}` : ""}</span>
     ${q ? `<span class="chapa frio">⏳ ${enEtapa(c)} días en ${esc(c.etapa)}${c.desde ? "" : " (aprox.)"}</span>` : ""}${frio ? `<span class="chapa frio">Más de 7 días sin contacto</span>` : ""}
     ${c.etapa === "En pausa" && c.pausa ? `<span>Pausa: ${esc(c.pausa)}</span>` : ""}</button>
-    ${n ? `<button class="idea" type="button" data-opc="${c.id}">💡 ${n} opci${n === 1 ? "ón nueva" : "ones nuevas"} para mandarle</button>` : ""}${conEtapa ? selEtapa(c) : ""}</div>`;
+    ${n ? `<button class="idea" type="button" data-cli="${c.id}">🏠 ${n} propiedad${n === 1 ? "" : "es"} nuestra${n === 1 ? "" : "s"} le sirve${n === 1 ? "" : "n"}</button>` : ""}${conEtapa ? selEtapa(c) : ""}</div>`;
 }
 const coleAbierta = x => !["Ganada", "Perdida"].includes(x.etapa);
 const tarjetaCole = x => `<div class="cli-card"><button class="cli-b" type="button" data-cole="${x.id}"><b>${esc(x.titulo || x.nombre || "Negocio con colega")}</b>
@@ -746,6 +762,7 @@ function pintarHoy() {
   $("vHoy").innerHTML = `<div class="stats">
       <button type="button" data-ir="hoy"><b>${toca.length + sinPaso.length + colegas.length + leFue.length}</b>para atender hoy</button>
       <button type="button" data-ir="cli"><b>${C.filter(activo).length}</b>clientes activos</button>
+      <button type="button" data-ir="cli"><b>${COP(sumaCom(C.filter(activo))) || "$0"}</b>de comisión en juego</button>
       <button type="button" data-ir="op"><b>${conOp}</b>con opciones nuevas</button>
       <button type="button" data-ir="op"><b>${M.faltan.length}</b>búsquedas por completar</button></div>
     ${AVISOS.map(a => `<p class="vacio mal">${esc(a)}</p>`).join("")}
@@ -770,13 +787,13 @@ function pintarClientes() {
   [...$("subs").children].forEach(b => b.setAttribute("aria-pressed", b.dataset.sub === sub));
   const q = norm($("cliQ").value.trim()); $("cliQ").parentNode.hidden = sub !== "pipe";
   if (sub === "pipe") {
-    const xs = C.filter(c => !q || norm(c.nombre).includes(q)), n = e => xs.filter(c => (c.etapa || "Nuevo") === e).length;
+    const xs = C.filter(c => !q || norm(c.nombre).includes(q)), n = e => xs.filter(c => (c.etapa || "Por calificar") === e).length;
     const orden = l => l.sort((a, b) => (a.fecha || "9").localeCompare(b.fecha || "9")).map(c => tarjetaCli(c, true)).join("");
     if (q) { $("cliCuerpo").innerHTML = `<div class="lista">${orden(xs) || `<p class="vacio">No encontré a nadie con ese nombre.</p>`}</div>`; return; }
     // Una columna por etapa: se pasa de una a otra deslizando el dedo; los botones de arriba siguen sirviendo.
-    $("cliCuerpo").innerHTML = `<div class="chips etapas" id="kbChips">${ETAPAS_TODAS.map(e => `<button class="chip" type="button" data-e="${e}" aria-pressed="${etapaVe === e}">${etq(e)} ${n(e)}</button>`).join("")}</div>
+    $("cliCuerpo").innerHTML = `<div class="chips etapas" id="kbChips">${ETAPAS_TODAS.map(e => `<button class="chip" type="button" data-e="${e}" aria-pressed="${etapaVe === e}">${etq(e)} ${n(e)}${(m => m ? " · " + COP(m) : "")(sumaCom(xs.filter(c => c.etapa === e)))}</button>`).join("")}</div>
       <p class="ayuda desliza">← Desliza para cambiar de etapa →</p>
-      <div class="kanban" id="kb">${ETAPAS_TODAS.map(e => `<section class="kcol" data-k="${e}"><div class="lista">${orden(xs.filter(c => (c.etapa || "Nuevo") === e)) || `<p class="vacio">Nadie en ${esc(etq(e))}.</p>`}</div></section>`).join("")}</div>
+      <div class="kanban" id="kb">${ETAPAS_TODAS.map(e => `<section class="kcol" data-k="${e}"><div class="lista">${orden(xs.filter(c => (c.etapa || "Por calificar") === e)) || `<p class="vacio">Nadie en ${esc(etq(e))}.</p>`}</div></section>`).join("")}</div>
       <button class="nuevo" type="button" data-nuevo>➕ Cliente nuevo</button>`;
     const kb = $("kb"), i0 = Math.max(0, ETAPAS_TODAS.indexOf(etapaVe));
     requestAnimationFrame(() => { kb.scrollLeft = i0 * kb.clientWidth; });
@@ -831,7 +848,7 @@ const pintarCRM = () => { pintarHoy(); pintarClientes(); pintarOp(); };
 async function cargarCRM() {
   if (!CLAVE) return pintarCRM();
   if (!cargado) $("vHoy").innerHTML = `<p class="vacio">Cargando desde Notion…</p>`;
-  try { const d = await crm({ accion: "leer" }); C = d.clientes; COLE = d.cole || []; PROPS = d.props || {};
+  try { const d = await crm({ accion: "leer" }); C = d.clientes.map(c => ({ ...c, etapa: VIEJA[c.etapa] || c.etapa || "Por calificar" })); COLE = d.cole || []; PROPS = d.props || {};
     DESC = d.descartes || []; PROPS = d.props || {}; AVISOS = d.avisos || []; HOY = d.hoy; cargado = Date.now();
     cruzar(); pintarCRM(); pintar(); if (FICHA) abrirFicha(FICHA); }
   catch (e) { $("vHoy").innerHTML = $("cliCuerpo").innerHTML = $("vOp").innerHTML = `<p class="vacio mal">${esc(e.message)}</p>`; }
@@ -850,7 +867,7 @@ function pedirMatch(req, cod) {
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-mm]"); if (!b || !MV || !MV.match) return;
   const { req, cod } = MV.match; MV = null; $("mvd").hidden = true;
-  DESC.push({ req, cod, motivo: b.dataset.mm }); cruzar(); pintarCRM(); pintar(); if (MANDAR) { delete MANDAR.niv[cod]; bandaMandar(); }
+  DESC.push({ req, cod, motivo: b.dataset.mm }); cruzar(); pintarCRM(); pintar(); if (FICHA) abrirFicha(FICHA); if (MANDAR) { delete MANDAR.niv[cod]; bandaMandar(); }
   crm({ accion: "descartar_match", requerimiento: req, cod, motivo: b.dataset.mm }).then(() => aviso("✅ Listo, no te la vuelvo a mostrar para este cliente."))
     .catch(err => { DESC = DESC.filter(x => !(x.req === req && x.cod === cod)); cruzar(); pintarCRM(); pintar(); aviso(err.message, true); }); });
 function sugerirSector(r) {
@@ -922,15 +939,20 @@ function abrirFicha(id) {
   const nReq = r => Object.values(M.porCli[id] || {}).filter(x => x.req === r.id).length;
   const pila_ = pila(c), chipF = [["Hoy", 0], ["Mañana", 1], ["En 3 días", 3], ["En una semana", 7]];
   $("fiCuerpo").innerHTML = `<section class="seg-top"><h4>EN QUÉ VA</h4>${selEtapa(c)}
-      <p class="ayuda">${[c.origen && "Llegó por " + c.origen, c.ultimo && "último contacto " + fCorta(c.ultimo), activo(c) && `${enEtapa(c)} días en esta etapa${c.desde ? "" : " (aprox.)"}`, c.pausa && "pausa: " + c.pausa, c.motivo && etq("Ya compró", c).toLowerCase() + ": " + c.motivo].filter(Boolean).join(" · ")}</p>
+      <p class="ayuda">${[c.origen && "Llegó por " + c.origen, c.ultimo && "último contacto " + fCorta(c.ultimo), activo(c) && `${enEtapa(c)} días en esta etapa${c.desde ? "" : " (aprox.)"}`, c.pausa && "pausa: " + c.pausa, c.motivo && "perdido: " + c.motivo, (x => x && activo(c) && `💰 ${COP(x.com)} de comisión posible (${x.arr ? "1 canon" : x.colega ? "1,5 % con colega" : "3 %"} sobre ${COP(x.valor)})`)(plata(c))].filter(Boolean).join(" · ")}</p>
       <h4 class="nv-z">QUÉ SIGUE CON ${esc(pila_.toUpperCase())}</h4><p class="ayuda">Lo próximo que toca hacer y cuándo. Ese día te sale en Hoy.</p>
       <input id="fiPaso" type="text" class="inp" value="${esc(c.paso)}" placeholder="Ej.: preguntarle qué le parecieron las opciones">
       <div class="chips fechas">${chipF.map(([t, d]) => `<button class="chip" type="button" data-fd="${masDias(d)}" aria-pressed="${c.fecha === masDias(d)}">${t}</button>`).join("")}<input id="fiFecha" type="date" value="${c.fecha}" aria-label="Otra fecha"></div>
       <button class="primario" type="button" id="fiGuardar">Guardar lo que sigue</button></section>
+    <section><h4>PROPIEDADES NUESTRAS QUE LE SIRVEN</h4>${(() => { const o = opciones(id), fal = c.reqs.filter(reqAbierto).map(faltaReq).filter(f => f.length);
+      if (o.length) return `<p class="ayuda">Cruce de lo que busca con el inventario. No repite lo que ya le mandaron.</p>${o.slice(0, 6).map(filaProp).join("")}${o.length > 6 ? `<p class="ayuda">Y ${o.length - 6} más.</p>` : ""}<button class="primario" type="button" data-opc="${c.id}">🏠 Ver y mandar ${o.length === 1 ? "esta" : o.length > 6 ? "todas (" + o.length + ")" : "estas " + o.length}</button>`;
+      if (!c.reqs.filter(reqAbierto).length) return `<p class="ayuda">Todavía no sabemos qué busca. Añade su búsqueda abajo y aquí salen sus propiedades.</p>`;
+      if (fal.length) return `<p class="falta">Para cruzarlo con el inventario falta ${esc([...new Set(fal.flat())].join(", "))}.</p>`;
+      return `<p class="ayuda">Hoy ninguna propiedad nuestra encaja con lo que busca (o ya se las mandaron todas).</p>`; })()}</section>
     <section><h4>QUÉ PASÓ</h4><div class="acc">
       <button type="button" data-ev="respondio" data-id="${c.id}">Respondió</button><button type="button" data-ev="no_responde" data-id="${c.id}">No responde (${c.intentos})</button>
       <button type="button" data-vis="${c.id}">📅 Agendar visita</button><button type="button" data-pausar="${c.id}">Pausar</button>
-      <button type="button" data-yacompro="${c.id}">🏁 ${etq("Ya compró", c)}</button></div>
+      <button type="button" data-yacompro="${c.id}">🏁 Lo perdimos</button></div>
       <p class="ayuda">Si compró con ustedes, díselo al asistente: él registra la venta.</p></section>
 
 
@@ -974,11 +996,14 @@ let MV = null;
 function mover(id, etapa) {
   const c = C.find(x => x.id === id); if (!c || etapa === c.etapa) return;
   const ev = (tipo, datos) => hacer({ accion: "evento", id, tipo, datos }, `✅ ${c.nombre} pasa a ${etapa}.`);
-  if (etapa === "Nuevo") return hacer({ accion: "editar", id, campos: { etapa, paso: "Mandar opciones", fecha: HOY } }, `✅ ${c.nombre} pasa a Nuevo.`);
-  if (etapa === "Opciones enviadas") return hacer({ accion: "editar", id, campos: { etapa, paso: "Preguntar qué le parecieron las opciones", fecha: masDias(1) } }, `✅ ${c.nombre} pasa a Opciones enviadas.`);
-  if (etapa === "Visita agendada") { pintarCRM(); return abrirVisita(id); }
-  if (etapa === "Visitó") return ev("visito");
-  if (etapa === "Oferta") return ev("oferta");
+  const ed = (paso, dd) => hacer({ accion: "editar", id, campos: { etapa, paso, fecha: masDias(dd) } }, `✅ ${c.nombre} pasa a ${etapa}.`);
+  if (etapa === "Por calificar") return ed("Preguntarle qué busca", 0);
+  if (etapa === "Buscando") return ed("Mandarle opciones", 0);
+  if (etapa === "Visitando") { pintarCRM(); return abrirVisita(id); }
+  if (etapa === "Le gustó una") return ed("Proponerle volver a verla o ayudarle con la oferta", 2);
+  if (etapa === "Negociando") return ev("oferta");
+  if (etapa === "Cerrando") return ed("Revisar cómo va la promesa y el papeleo", 3);
+  if (etapa === "Ganado") return hacer({ accion: "editar", id, campos: { etapa, paso: "", fecha: "" } }, `✅ ${c.nombre}: ¡ganado! Cuéntale al asistente para registrar la venta.`);
   pedir(id, etapa);
 }
 // Pausar o "Ya compró" piden el motivo; Visita agendada pide la fecha.
@@ -1001,7 +1026,7 @@ function pedirNota(bloque) {
 function pedir(id, etapa) {
   const c = C.find(x => x.id === id); MV = { id, etapa }; $("mvTit").textContent = `${c.nombre} → ${etq(etapa, c)}`;
   const opc = xs => xs.map(x => `<option>${x}</option>`).join("");
-  $("mvCampo").innerHTML = etapa === "Ya compró" ? `<label class="txt">¿Dónde o por qué ${esArriendo(c) ? "arrendó" : "compró"}?<select id="mvVal"><option value="">Elige…</option>${opc(MOTIVOS)}</select></label><label class="txt">Detalle (opcional)<input id="mvCom" type="text" class="inp"></label>`
+  $("mvCampo").innerHTML = etapa === "Perdido" ? `<label class="txt">¿Por qué se perdió?<select id="mvVal"><option value="">Elige…</option>${opc(MOTIVOS)}</select></label><label class="txt">Detalle (opcional)<input id="mvCom" type="text" class="inp"></label>`
     : etapa === "En pausa" ? `<label class="txt">¿Por qué se pausa?<select id="mvVal"><option value="">Elige…</option>${opc(PAUSAS)}</select></label>
       <label class="txt">¿Cuándo la retomamos?<input id="mvFecha" type="date" class="inp" value="${masDias(30)}" min="${HOY}"></label><label class="txt">Detalle (opcional)<input id="mvCom" type="text" class="inp"></label>`
     : `<label class="txt">¿Qué día es la visita?<input id="mvVal" type="date" class="inp" min="${HOY}"></label>`;
@@ -1016,13 +1041,13 @@ $("mvSi").onclick = () => {
     avisoFi("Guardando en Notion…");
     return crm({ accion: "busqueda", id, requerimiento: m.busq, motivo: v, detalle: com }).then(async d => { await cargarCRM(); abrirFicha(id);
       const c = C.find(x => x.id === id);
-      avisoFi(v === "Reabrir" ? "✅ Búsqueda reabierta." : `✅ Búsqueda ${d.estado === "En pausa" ? "pausada" : "cerrada"}.${!d.abiertas && /^(Compró|Arrendó)/.test(v) && c && c.etapa !== "Ya compró" ? ` No le quedan búsquedas abiertas: si ya terminó, márcalo con 🏁 ${etq("Ya compró", c)}.` : ""}`);
+      avisoFi(v === "Reabrir" ? "✅ Búsqueda reabierta." : `✅ Búsqueda ${d.estado === "En pausa" ? "pausada" : "cerrada"}.${!d.abiertas && /^(Compró|Arrendó)/.test(v) && c && c.etapa !== "Perdido" ? " No le quedan búsquedas abiertas: si compró con otra persona, márcalo con 🏁 Lo perdimos." : ""}`);
     }).catch(e => avisoFi(e.message, true)); }
   const v = $("mvVal").value, { id, etapa } = MV, c = C.find(x => x.id === id), com = $("mvCom") ? $("mvCom").value.trim() : "";
   if (!v) return aviso(etapa === "Visita agendada" ? "Pon la fecha de la visita." : "Elige el motivo: así sabemos por qué se pierden.", true);
   MV = null; $("mvd").hidden = true;
-  hacer({ accion: "evento", id, tipo: etapa === "Ya compró" ? "ya_compro" : etapa === "En pausa" ? "pausa" : "visita",
-    datos: etapa === "Ya compró" ? { motivo: v, comentario: com, arrendo: esArriendo(c) } : etapa === "En pausa" ? { motivo: v, fecha: $("mvFecha").value, comentario: com } : { fecha: v } }, `✅ ${c.nombre} pasa a ${etq(etapa, c)}.${etapa === "Ya compró" ? " Si fue con ustedes, díselo al asistente: él registra la venta." : ""}`); };
+  hacer({ accion: "evento", id, tipo: etapa === "Perdido" ? "ya_compro" : etapa === "En pausa" ? "pausa" : "visita",
+    datos: etapa === "Perdido" ? { motivo: v, comentario: com, arrendo: esArriendo(c) } : etapa === "En pausa" ? { motivo: v, fecha: $("mvFecha").value, comentario: com } : { fecha: v } }, `✅ ${c.nombre} pasa a ${etq(etapa, c)}.${etapa === "Perdido" ? " Queda el motivo: así sabemos por qué se pierden." : ""}`); };
 document.addEventListener("change", e => { const s = e.target.closest("[data-mv]"); if (s) mover(s.dataset.mv, s.value);
   const k = e.target.closest("[data-cmv]"); if (k) hacer({ accion: "cole_editar", id: k.dataset.cmv, campos: { etapa: k.value } }, "✅ Etapa del negocio guardada."); });
 
@@ -1042,7 +1067,7 @@ document.addEventListener("click", e => {
   const bq = t.closest("[data-bq]"); if (bq) return pedirBusq(bq.dataset.bq, false);
   const bqa = t.closest("[data-bqa]"); if (bqa) return pedirBusq(bqa.dataset.bqa, true);
   const nt = t.closest("[data-nota]"); if (nt) return pedirNota(nt.dataset.nota);
-  const yc = t.closest("[data-yacompro]"); if (yc) return pedir(yc.dataset.yacompro, "Ya compró");
+  const yc = t.closest("[data-yacompro]"); if (yc) return pedir(yc.dataset.yacompro, "Perdido");
   const pz = t.closest("[data-pausar]"); if (pz) return pedir(pz.dataset.pausar, "En pausa");
   if (t.id === "fiNotaB") { const v = $("fiNota").value.trim(); if (v.length < 2) return avisoFi("Escribe la nota.", true);
     delete HIST[FICHA]; return hacer({ accion: "evento", id: FICHA, tipo: "nota", datos: { texto: v } }, "✅ Nota guardada."); }
