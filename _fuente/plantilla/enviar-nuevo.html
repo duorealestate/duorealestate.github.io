@@ -17,10 +17,10 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--crema);color:var(--tinta);font-family:var(--sans);font-size:18px;line-height:1.45;padding-bottom:130px}
-header{background:var(--azul);color:var(--crema);padding:16px 16px 14px}
-header img{width:110px;display:block}
+header{background:var(--azul);color:var(--crema);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+header img{width:84px;display:block}
 header p{margin:6px 0 0;font-size:15px;opacity:.9}
-.subir{display:inline-block;margin-top:12px;padding:10px 16px;border-radius:999px;background:var(--crema);color:var(--azul-profundo);font-weight:700;font-size:15px;text-decoration:none}
+.subir{display:inline-block;padding:10px 14px;border-radius:999px;background:var(--crema);color:var(--azul-profundo);font-weight:700;font-size:15px;text-decoration:none}
 .pin{margin:14px 16px 0;padding:14px;border-radius:14px;background:#fff;border:1px solid var(--linea)}
 .pin p{margin:0 0 10px;font-size:16px}
 .pin form{display:flex;gap:8px}
@@ -197,7 +197,7 @@ button.cal{width:calc(100% - 32px);border:0;font:inherit;font-weight:700;font-si
 .msg{margin:0;padding:0 12px 10px;font-size:15px;color:var(--tinta)}
 .hoy-bt{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:1px;background:var(--linea);border-top:1px solid var(--linea)}
 .hoy-bt a,.hoy-bt button{display:flex;align-items:center;justify-content:center;padding:13px 4px;background:#fff;border:0;font:inherit;font-size:14px;font-weight:700;color:var(--azul-profundo);text-decoration:none}
-.hoy-bt a{color:var(--verde)}
+.hoy-bt a{color:var(--verde)}.hoy-bt.dos{grid-template-columns:1fr 1fr}.hoy-bt a,.hoy-bt button{min-height:48px;font-size:15px}
 .vacio.mal{color:#B3261E}
 .req{padding-bottom:10px}.req+.req{border-top:1px solid var(--linea);padding-top:10px}
 .req p{margin:0 0 6px}
@@ -208,12 +208,23 @@ button.cal{width:calc(100% - 32px);border:0;font:inherit;font-weight:700;font-si
 .nv-z{margin-top:12px}
 .pres{display:grid;gap:1px;padding:8px 0;font-size:15px;border-top:1px solid var(--linea)}
 .pres:first-of-type{border-top:0}.pres span{color:var(--tinta-suave)}
+.resumen{margin:14px 16px 0;font-size:16px;color:var(--tinta-suave)}.resumen b{color:var(--azul-profundo)}
+.dos-arriba{display:grid;grid-template-columns:1fr auto;gap:8px;margin:12px 16px 0}.dos-arriba button{font:inherit;font-size:16px;min-height:48px;border-radius:12px;padding:0 14px}
+.irbuscar{text-align:left;border:1px solid var(--linea);background:#fff;color:var(--tinta-suave)}.irnuevo{border:0;background:var(--azul);color:var(--crema);font-weight:700}
+.plegado{margin:16px 16px 0}.plegado>summary{cursor:pointer;list-style:none;min-height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border:1px solid var(--linea);border-radius:12px;background:#fff;font-weight:700;color:var(--azul-profundo);font-size:16px}
+.plegado>summary::-webkit-details-marker{display:none}.plegado>summary::after{content:"▾"}.plegado[open]>summary::after{content:"▴"}.plegado>.lista{padding:12px 0 0}
+.contar{display:block;width:100%;min-height:50px;font:inherit;font-size:16px;font-weight:700;border:0;border-top:1px solid var(--linea);background:var(--azul);color:var(--crema)}
+.modal .contar{border-radius:12px}.fi-acc{display:grid;gap:8px}.fi-acc .btn-wa{min-height:50px}
+.notas-cli{white-space:pre-line;font-size:15px;margin:0;max-height:300px;overflow:auto}
+.mv-caja{max-height:92vh;overflow:auto}.mv-caja textarea{font:inherit;font-size:17px;width:100%;padding:12px;border:1px solid var(--linea);border-radius:12px;background:#fff;color:var(--tinta);resize:vertical}
+.mv-caja .chips{flex-wrap:wrap;overflow:visible}.mv-caja .txt{display:grid;gap:4px;font-size:14px;color:var(--tinta-suave)}.mv-caja .ayuda{margin:0;font-size:14px;color:var(--tinta-suave)}
+.ct{display:grid;gap:12px}.mv-caja #mvSi{background:var(--azul);color:var(--crema)}.mv-caja .acc button{min-height:48px}
+.hablo{display:flex;gap:10px;align-items:center;font-size:16px;min-height:44px}.mv-caja .hablo input{width:22px;height:22px;flex:none;accent-color:var(--verde)}
 </style>
 </head>
 <body>
 <header>
   <img src="/marca/logo-header.png" alt="dûo real estate">
-  <p>Copia de prueba: clientes, oportunidades y propiedades.</p>
   <a class="subir" href="https://canary-lodge-57e.notion.site/847b8be871f24104896286794da995f6" target="_blank" rel="noopener">➕ Subir propiedad</a>
 </header>
 <div class="pin" id="pin" hidden>
@@ -630,7 +641,7 @@ function plata(c) {
 }
 const sumaCom = xs => xs.reduce((t, c) => t + ((plata(c) || {}).com || 0), 0);
 const salud = c => !(activo(c) || c.etapa === "En pausa") ? "" : !c.fecha ? "⚪" : c.fecha < HOY ? "🔴" : c.fecha === HOY ? "🟡" : "🟢";
-let HIST = {}, DESC = [];
+let HIST = {}, DESC = [], ABIERTO = {}, VERSION = 1;
 // "2000", "2.000" o "2000000000" son lo mismo: 2.000 millones. Menos de 100.000 se toma como millones.
 const aPesos = v => { const n = Number(String(v || "").replace(/[^\d.,]/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")); return !n ? 0 : n < 1e5 ? Math.round(n * 1e6) : Math.round(n); };
 const enPalabras = v => v ? (v >= 1e6 ? `$${(v / 1e6).toLocaleString("es-CO", { maximumFractionDigits: 1 })} millones` : `$${v.toLocaleString("es-CO")}`) : "";
@@ -753,31 +764,33 @@ function pintarHoy() {
   const leFue = visitas.filter(x => x.p.visita <= HOY).sort((a, b) => (a.p.visita + a.p.hora).localeCompare(b.p.visita + b.p.hora));
   const proxVis = visitas.filter(x => x.p.visita > HOY).sort((a, b) => (a.p.visita + a.p.hora).localeCompare(b.p.visita + b.p.hora));
   const pronto = C.filter(c => c.fecha > HOY && c.fecha <= masDias(7) && (activo(c) || c.etapa === "En pausa")).sort((a, b) => a.fecha.localeCompare(b.fecha));
-  const conOp = Object.keys(M.porCli).length, enToca = new Set(toca.map(c => c.id).concat(sinPaso.map(c => c.id)));
+  const enToca = new Set(toca.map(c => c.id).concat(sinPaso.map(c => c.id)));
   const quietos = C.filter(c => quieto(c) && !enToca.has(c.id)).sort((a, b) => enEtapa(b) - enEtapa(a));
-  const hoyVis = toca.map(c => `<div class="hoy-card">${tarjetaCli(c)}<p class="msg">${esc(mensaje(c))}</p><div class="hoy-bt">
+  // Primero lo que está más cerca de cerrar; dentro de cada etapa, lo que lleva más tiempo vencido. En pausa va aparte.
+  const enLeFue = new Set(leFue.map(x => x.c.id));
+  const deHoy = sinPaso.concat(toca.filter(activo)).filter(c => !enLeFue.has(c.id)).sort((a, b) => ETAPAS_ACT.indexOf(b.etapa) - ETAPAS_ACT.indexOf(a.etapa) || (a.fecha || "0").localeCompare(b.fecha || "0"));
+  const retomar = toca.filter(c => !activo(c));
+  const tarjetaHoy = c => `<div class="hoy-card">${tarjetaCli(c)}<p class="msg">${esc(mensaje(c))}</p><div class="hoy-bt dos">
       <a href="${esc(wa(mensaje(c)))}" target="_blank" rel="noopener">💬 Escribir</a>
-      <button type="button" data-ev="respondio" data-id="${c.id}">Respondió</button>
-      <button type="button" data-ev="no_responde" data-id="${c.id}">No responde</button></div></div>`).join("");
-  $("vHoy").innerHTML = `<div class="stats">
-      <button type="button" data-ir="hoy"><b>${toca.length + sinPaso.length + colegas.length + leFue.length}</b>para atender hoy</button>
-      <button type="button" data-ir="cli"><b>${C.filter(activo).length}</b>clientes activos</button>
-      <button type="button" data-ir="cli"><b>${COP(sumaCom(C.filter(activo))) || "$0"}</b>de comisión en juego</button>
-      <button type="button" data-ir="op"><b>${conOp}</b>con opciones nuevas</button>
-      <button type="button" data-ir="op"><b>${M.faltan.length}</b>búsquedas por completar</button></div>
+      <button type="button" data-ev="no_responde" data-id="${c.id}">No responde</button></div><button class="contar" type="button" data-contar="${c.id}">🎙️ Contar qué pasó</button></div>`;
+  const primeros = deHoy.slice(0, 5), resto = deHoy.slice(5);
+  const plegado = (k, t, xs) => xs.length ? `<details class="plegado" data-pl="${k}"${ABIERTO[k] ? " open" : ""}><summary>${t} · ${xs.length}</summary><div class="lista">${xs.map(tarjetaHoy).join("")}</div></details>` : "";
+  const total = deHoy.length + colegas.length + leFue.length;
+  $("vHoy").innerHTML = `<div class="dos-arriba"><button class="irbuscar" type="button" id="irBuscar">🔎 Buscar cliente…</button><button class="irnuevo" type="button" id="btnNuevo">➕ Cliente</button></div>
+    <p class="resumen"><b>${total}</b> para atender hoy · <b>${C.filter(activo).length}</b> clientes activos${M.faltan.length ? ` · <button class="enlace" type="button" data-ir="op">${M.faltan.length} búsquedas por completar</button>` : ""}</p>
     ${AVISOS.map(a => `<p class="vacio mal">${esc(a)}</p>`).join("")}
-    <button class="nuevo" type="button" id="btnNuevo">➕ Cliente nuevo</button>
-    ${sinPaso.length ? `<h3>Sin próximo paso</h3><div class="lista">${sinPaso.map(c => tarjetaCli(c)).join("")}</div>` : ""}
-    ${toca.length ? `<h3>A quién escribir</h3><div class="lista">${hoyVis}</div>` : ""}
-    ${quietos.length ? `<h3>Quietos hace rato</h3><div class="lista">${quietos.map(c => tarjetaCli(c)).join("")}</div>` : ""}
     ${leFue.length ? `<h3>¿Cómo le fue?</h3><div class="lista">${leFue.map(({ c, p }) => `<div class="hoy-card"><button class="cli-b" type="button" data-cli="${c.id}"><b>${esc(c.nombre)}</b>
       <span>Visitó ${tit(p.cod, p.nombre)}${p.colega ? " · colega " + esc(p.colega) : ""}</span><span>${fCorta(p.visita)}${p.hora ? " · " + p.hora : ""}</span></button>
       <div class="reac">${REAC.map(r => `<button type="button" data-cf="${p.id}" data-cfc="${c.id}" data-r="${esc(r)}">${r}</button>`).join("")}</div>
       <div class="cf-extra"><input type="text" class="inp" id="cfc-${p.id}" placeholder="Lo que dijo (opcional)"><input type="number" inputmode="numeric" class="inp" id="cfo-${p.id}" placeholder="Oferta en pesos (si hizo)"></div></div>`).join("")}</div>` : ""}
+    ${primeros.length ? `<h3>Empieza por estos</h3><div class="lista">${primeros.map(tarjetaHoy).join("")}</div>` : ""}
+    ${plegado("resto", "Los demás de hoy", resto)}
+    ${quietos.length ? `<h3>Quietos hace rato</h3><div class="lista">${quietos.map(c => tarjetaCli(c)).join("")}</div>` : ""}
     ${colegas.length ? `<h3>Negocios con colegas</h3><div class="lista">${colegas.map(tarjetaCole).join("")}</div>` : ""}
     ${!toca.length && !sinPaso.length && !colegas.length && !quietos.length && !leFue.length ? `<p class="vacio">Todo al día. 💙</p>` : ""}
     ${proxVis.length ? `<h3>Próximas visitas</h3><div class="lista">${proxVis.map(({ c, p }) => `<button class="cli-b cli-card" type="button" data-cli="${c.id}"><b>${esc(c.nombre)}</b>
       <span>${tit(p.cod, p.nombre)}${p.colega ? " · colega " + esc(p.colega) : ""}</span><span>${fCorta(p.visita)}${p.hora ? " · " + p.hora : ""}</span></button>`).join("")}</div>` : ""}
+    ${plegado("pausa", "En pausa para retomar", retomar)}
     ${pronto.length ? `<h3>Próximos 7 días</h3><div class="lista">${pronto.map(c => tarjetaCli(c)).join("")}</div>` : ""}`;
 }
 
@@ -848,7 +861,7 @@ const pintarCRM = () => { pintarHoy(); pintarClientes(); pintarOp(); };
 async function cargarCRM() {
   if (!CLAVE) return pintarCRM();
   if (!cargado) $("vHoy").innerHTML = `<p class="vacio">Cargando desde Notion…</p>`;
-  try { const d = await crm({ accion: "leer" }); C = d.clientes.map(c => ({ ...c, etapa: VIEJA[c.etapa] || c.etapa || "Por calificar" })); COLE = d.cole || []; PROPS = d.props || {};
+  try { const d = await crm({ accion: "leer" }); C = d.clientes.map(c => ({ ...c, etapa: VIEJA[c.etapa] || c.etapa || "Por calificar" })); COLE = d.cole || []; VERSION = d.version || 1;
     DESC = d.descartes || []; PROPS = d.props || {}; AVISOS = d.avisos || []; HOY = d.hoy; cargado = Date.now();
     cruzar(); pintarCRM(); pintar(); if (FICHA) abrirFicha(FICHA); }
   catch (e) { $("vHoy").innerHTML = $("cliCuerpo").innerHTML = $("vOp").innerHTML = `<p class="vacio mal">${esc(e.message)}</p>`; }
@@ -938,19 +951,21 @@ function abrirFicha(id) {
   const opts = c.pres.filter(p => p.estado !== "Descartada").map(p => `<option value="${p.id}">${esc(titTxt(p.cod, p.nombre))}</option>`).join("");
   const nReq = r => Object.values(M.porCli[id] || {}).filter(x => x.req === r.id).length;
   const pila_ = pila(c), chipF = [["Hoy", 0], ["Mañana", 1], ["En 3 días", 3], ["En una semana", 7]];
-  $("fiCuerpo").innerHTML = `<section class="seg-top"><h4>EN QUÉ VA</h4>${selEtapa(c)}
+  $("fiCuerpo").innerHTML = `<section class="fi-acc"><a class="btn-wa" href="${esc(wa(mensaje(c)))}" target="_blank" rel="noopener">💬 Escribirle por WhatsApp</a><button class="contar" type="button" data-contar="${c.id}">🎙️ Contar qué pasó</button></section>
+    <section class="seg-top"><h4>EN QUÉ VA</h4>${selEtapa(c)}
       <p class="ayuda">${[c.origen && "Llegó por " + c.origen, c.ultimo && "último contacto " + fCorta(c.ultimo), activo(c) && `${enEtapa(c)} días en esta etapa${c.desde ? "" : " (aprox.)"}`, c.pausa && "pausa: " + c.pausa, c.motivo && "perdido: " + c.motivo, (x => x && activo(c) && `💰 ${COP(x.com)} de comisión posible (${x.arr ? "1 canon" : x.colega ? "1,5 % con colega" : "3 %"} sobre ${COP(x.valor)})`)(plata(c))].filter(Boolean).join(" · ")}</p>
       <h4 class="nv-z">QUÉ SIGUE CON ${esc(pila_.toUpperCase())}</h4><p class="ayuda">Lo próximo que toca hacer y cuándo. Ese día te sale en Hoy.</p>
       <input id="fiPaso" type="text" class="inp" value="${esc(c.paso)}" placeholder="Ej.: preguntarle qué le parecieron las opciones">
       <div class="chips fechas">${chipF.map(([t, d]) => `<button class="chip" type="button" data-fd="${masDias(d)}" aria-pressed="${c.fecha === masDias(d)}">${t}</button>`).join("")}<input id="fiFecha" type="date" value="${c.fecha}" aria-label="Otra fecha"></div>
       <button class="primario" type="button" id="fiGuardar">Guardar lo que sigue</button></section>
+    ${c.notas ? `<section><h4>LO QUE YA SABEMOS</h4><p class="notas-cli">${esc(c.notas.trim())}</p></section>` : ""}
     <section><h4>PROPIEDADES NUESTRAS QUE LE SIRVEN</h4>${(() => { const o = opciones(id), fal = c.reqs.filter(reqAbierto).map(faltaReq).filter(f => f.length);
       if (o.length) return `<p class="ayuda">Cruce de lo que busca con el inventario. No repite lo que ya le mandaron.</p>${o.slice(0, 6).map(filaProp).join("")}${o.length > 6 ? `<p class="ayuda">Y ${o.length - 6} más.</p>` : ""}<button class="primario" type="button" data-opc="${c.id}">🏠 Ver y mandar ${o.length === 1 ? "esta" : o.length > 6 ? "todas (" + o.length + ")" : "estas " + o.length}</button>`;
       if (!c.reqs.filter(reqAbierto).length) return `<p class="ayuda">Todavía no sabemos qué busca. Añade su búsqueda abajo y aquí salen sus propiedades.</p>`;
       if (fal.length) return `<p class="falta">Para cruzarlo con el inventario falta ${esc([...new Set(fal.flat())].join(", "))}.</p>`;
       return `<p class="ayuda">Hoy ninguna propiedad nuestra encaja con lo que busca (o ya se las mandaron todas).</p>`; })()}</section>
     <section><h4>QUÉ PASÓ</h4><div class="acc">
-      <button type="button" data-ev="respondio" data-id="${c.id}">Respondió</button><button type="button" data-ev="no_responde" data-id="${c.id}">No responde (${c.intentos})</button>
+      <button type="button" data-ev="no_responde" data-id="${c.id}">No responde (${c.intentos})</button>
       <button type="button" data-vis="${c.id}">📅 Agendar visita</button><button type="button" data-pausar="${c.id}">Pausar</button>
       <button type="button" data-yacompro="${c.id}">🏁 Lo perdimos</button></div>
       <p class="ayuda">Si compró con ustedes, díselo al asistente: él registra la venta.</p></section>
@@ -970,6 +985,8 @@ function abrirFicha(id) {
       <button class="secundario" type="button" data-bq="${r.id}">${r.estado === "En pausa" ? "▶️ Reabrir o cerrar esta búsqueda" : "🏁 Ya no busca esto / cerrar"}</button></div>`; }).join("") || `<p class="ayuda">Sin búsqueda abierta.</p><button class="primario" type="button" data-mandar="">🏠 Mandar opciones</button>`}
       ${c.reqs.filter(r => r.estado === "Cerrada").map(r => `<p class="ayuda">Cerrada: ${esc(resumenReq(r) || r.titulo)} <button class="enlace" type="button" data-bqa="${r.id}">Reabrir</button></p>`).join("")}
       <button class="secundario" type="button" data-rq="${c.id}" data-req="">➕ Añadir búsqueda</button></section>
+    ${VERSION >= 2 ? `<section><h4>DATOS</h4><div class="campos"><label class="ancho">Nombre y apellido<input id="fiNombre" type="text" value="${esc(c.nombre)}"></label>
+      <label class="ancho">De dónde llegó<select id="fiOrigen"><option value="">Falta elegir</option>${ORIGENES.map(o => `<option${o === c.origen ? " selected" : ""}>${o}</option>`).join("")}</select></label></div><button class="secundario" type="button" id="fiDatosB">Guardar datos</button></section>` : ""}
     <section><h4>NOTAS E HISTORIAL</h4><label class="txt">Nota rápida<textarea id="fiNota" rows="1" placeholder="Ej.: le gustó la cocina, prefiere piso bajo"></textarea></label>
       <button class="secundario" type="button" id="fiNotaB">Guardar nota</button><div id="fiHist" class="hist"><p class="ayuda">Cargando historial…</p></div></section>`;
   cargarHist(id);
@@ -1032,8 +1049,36 @@ function pedir(id, etapa) {
     : `<label class="txt">¿Qué día es la visita?<input id="mvVal" type="date" class="inp" min="${HOY}"></label>`;
   $("mvd").hidden = false;
 }
+// "Contar qué pasó": se dicta con el micrófono del teclado y de una vez queda qué sigue y cuándo.
+function abrirContar(id) {
+  const c = C.find(x => x.id === id); if (!c) return; MV = { contar: id };
+  $("mvTit").textContent = `¿Qué pasó con ${c.nombre}?`;
+  const etapas = ETAPAS_ACT.includes(c.etapa) ? ETAPAS_ACT : ["Buscando", ...ETAPAS_ACT.filter(x => x !== "Buscando")];
+  $("mvCampo").innerHTML = `<div class="ct"><p class="ayuda">Toca el cuadro y dicta con el micrófono 🎙️ del teclado.</p>
+    <textarea id="ctTxt" rows="4" aria-label="Qué pasó" placeholder="Ej.: le gustó la cocina, quiere volver con su pareja el sábado"></textarea>
+    <label class="hablo"><input id="ctHablo" type="checkbox" checked>Hablamos o me respondió</label>
+    <label class="txt">Qué sigue<input id="ctPaso" type="text" class="inp" value="" placeholder="${esc(c.paso || "Ej.: mandarle dos opciones más")}"></label>
+    <div class="chips fechas">${[["Hoy", 0], ["Mañana", 1], ["En 3 días", 3], ["En una semana", 7]].map(([t, d]) => `<button class="chip" type="button" data-ctf="${masDias(d)}" aria-pressed="${d === 1}">${t}</button>`).join("")}<input id="ctFecha" type="date" value="${masDias(1)}" min="${HOY}" aria-label="Otra fecha"></div>
+    <label class="txt">Etapa<select id="ctEtapa">${etapas.map(x => `<option${x === c.etapa ? " selected" : ""}>${x}</option>`).join("")}</select></label></div>`;
+  $("mvd").hidden = false;
+}
+async function guardarContar(id) {
+  const c = C.find(x => x.id === id), txt = $("ctTxt").value.trim(), hablo = $("ctHablo").checked, paso = $("ctPaso").value.trim() || c.paso, fecha = $("ctFecha").value, etapa = $("ctEtapa").value;
+  if (txt.length < 2) return aviso("Cuenta qué pasó, aunque sea en una línea.", true);
+  if (!paso) return aviso("Escribe qué sigue, para que no se pierda.", true);
+  if (!fecha) return aviso("Elige cuándo.", true);
+  $("mvSi").disabled = true; aviso("Guardando en Notion…");
+  try {
+    await crm(hablo ? { accion: "evento", id, tipo: "respondio", datos: { comentario: txt, paso } } : { accion: "evento", id, tipo: "nota", datos: { texto: txt } });
+    await crm({ accion: "editar", id, campos: { paso, fecha, ...(etapa !== c.etapa ? { etapa } : {}) } });
+    MV = null; $("mvd").hidden = true; delete HIST[id]; await cargarCRM(); $("toast").hidden = true; (FICHA ? avisoFi : aviso)(`✅ Guardado. ${c.nombre} te vuelve a salir el ${fCorta(fecha)}.`);
+  } catch (e) { aviso(e.message + " Lo que escribiste sigue aquí: revisa el historial antes de guardar otra vez.", true); }
+  $("mvSi").disabled = false;
+}
+document.addEventListener("toggle", e => { const d = e.target; if (d.dataset && d.dataset.pl) ABIERTO[d.dataset.pl] = d.open; }, true);
 $("mvNo").onclick = () => { MV = null; $("mvd").hidden = true; pintarCRM(); if (FICHA) abrirFicha(FICHA); };
 $("mvSi").onclick = () => {
+  if (MV && MV.contar) return guardarContar(MV.contar);
   if (MV && (MV.busq || MV.nota)) { const v = $("mvVal").value.trim(), com = $("mvCom") ? $("mvCom").value.trim() : "", id = FICHA, m = MV;
     if (!v) return aviso(m.nota ? "La nota no puede quedar vacía." : "Elige qué pasó.", true);
     MV = null; $("mvd").hidden = true; delete HIST[id];
@@ -1060,6 +1105,11 @@ document.addEventListener("click", e => {
   const et = t.closest("[data-e]"); if (et) { etapaVe = et.dataset.e; const kb = $("kb");
     if (kb) { kb.scrollTo({ left: ETAPAS_TODAS.indexOf(etapaVe) * kb.clientWidth, behavior: "smooth" }); document.querySelectorAll("#kbChips [data-e]").forEach(b => b.setAttribute("aria-pressed", b === et)); return; }
     return pintarClientes(); }
+  const ct = t.closest("[data-contar]"); if (ct) return abrirContar(ct.dataset.contar);
+  const cf_ = t.closest("[data-ctf]"); if (cf_) { $("ctFecha").value = cf_.dataset.ctf; document.querySelectorAll("[data-ctf]").forEach(b => b.setAttribute("aria-pressed", b === cf_)); return; }
+  if (t.id === "irBuscar") { sub = "pipe"; ir("cli"); pintarClientes(); return $("cliQ").focus(); }
+  if (t.id === "fiDatosB") { const nombre = $("fiNombre").value.trim(), origen = $("fiOrigen").value; if (nombre.length < 2) return avisoFi("Falta el nombre.", true);
+    return hacer({ accion: "editar", id: FICHA, campos: { nombre, ...(origen ? { origen } : {}) } }, "✅ Datos guardados."); }
   const ev = t.closest("[data-ev]"); if (ev) return hacer({ accion: "evento", id: ev.dataset.id, tipo: ev.dataset.ev }, OK_EV[ev.dataset.ev]);
   const oc = t.closest("[data-opc]"); if (oc) return mandar(oc.dataset.opc, "");
   const rg = t.closest("[data-reg]"); if (rg) return abrirRe(rg.dataset.reg);
