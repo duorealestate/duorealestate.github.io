@@ -9,6 +9,10 @@
 <link rel="icon" href="/marca/favicon.png">
 <link rel="apple-touch-icon" href="/marca/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-title" content="dûo Nuevo">
+<script>
+// App para el computador (Chrome): ícono y ventana propios. En el celular no se pone, porque el ícono de inicio necesita guardar el link con la llave.
+if (navigator.userAgentData && !navigator.userAgentData.mobile) document.head.insertAdjacentHTML("beforeend", '<link rel="manifest" href="/enviar-nuevo/manifest.webmanifest">');
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=IBM+Plex+Mono:wght@500&family=Red+Hat+Display:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -220,6 +224,20 @@ button.cal{width:calc(100% - 32px);border:0;font:inherit;font-weight:700;font-si
 .mv-caja .chips{flex-wrap:wrap;overflow:visible}.mv-caja .txt{display:grid;gap:4px;font-size:14px;color:var(--tinta-suave)}.mv-caja .ayuda{margin:0;font-size:14px;color:var(--tinta-suave)}
 .ct{display:grid;gap:12px}.mv-caja #mvSi{background:var(--azul);color:var(--crema)}.mv-caja .acc button{min-height:48px}
 .hablo{display:flex;gap:10px;align-items:center;font-size:16px;min-height:44px}.mv-caja .hablo input{width:22px;height:22px;flex:none;accent-color:var(--verde)}
+/* Computador: todas las etapas a la vez, y las tarjetas se arrastran de una columna a otra. */
+.kh{display:none}
+@media (min-width:1000px){
+.desliza,.etapas#kbChips{display:none}
+.kanban{gap:12px;padding:14px 16px 16px;scroll-snap-type:none;scrollbar-width:thin;align-items:stretch}
+.kanban::-webkit-scrollbar{display:block;height:10px}.kanban::-webkit-scrollbar-thumb{background:var(--linea);border-radius:999px}
+.kcol{flex:1 0 214px;max-width:340px;min-height:60vh;background:rgba(255,255,255,.45);border:2px solid transparent;border-radius:14px}
+.kcol.encima{border-color:var(--azul)}
+.kh{display:flex;justify-content:space-between;gap:8px;padding:12px 12px 2px;font-size:15px;color:var(--azul-profundo)}.kh span{color:var(--tinta-suave)}
+.kcol .lista{grid-template-columns:1fr;padding:8px;gap:10px}
+.kcol .cli-card{cursor:grab}.kcol .cli-card.va{opacity:.45}.kcol .cli-b b{font-size:16px}.kcol .cli-b{font-size:14px}.kcol .chapa{white-space:normal}
+#vHoy .lista,#cliCuerpo>.lista{grid-template-columns:repeat(auto-fill,minmax(340px,1fr));align-items:start}
+.mvd{align-items:center;justify-content:center}.mv-caja{max-width:520px;border-radius:18px}
+}
 </style>
 </head>
 <body>
@@ -741,7 +759,7 @@ function mensaje(c) {
 const selEtapa = c => `<label class="mv">Etapa<select data-mv="${c.id}">${ETAPAS_TODAS.map(x => `<option value="${x}"${x === c.etapa ? " selected" : ""}>${etq(x, c)}</option>`).join("")}</select></label>`;
 function tarjetaCli(c, conEtapa) {
   const v = c.fecha ? dias(c.fecha, HOY) : 0, q = quieto(c), frio = !q && activo(c) && c.ultimo && dias(c.ultimo, HOY) > 7, n = opciones(c.id).length;
-  return `<div class="cli-card"><button class="cli-b" type="button" data-cli="${c.id}"><b>${salud(c)} ${esc(c.nombre)}</b>
+  return `<div class="cli-card"${conEtapa ? ` draggable="true" data-arr="${c.id}"` : ""}><button class="cli-b" type="button" data-cli="${c.id}"><b>${salud(c)} ${esc(c.nombre)}</b>
     <span class="cli-et">${esc(etq(c.etapa, c) || "Sin etapa")}${(x => x && activo(c) ? ` · 💰 ${COP(x.com)} posible` : "")(plata(c))}</span><span>${esc(c.paso || "Sin próximo paso")}</span>
     <span class="${v > 0 ? "tarde" : ""}">${c.fecha ? (v > 0 ? `Vencido hace ${v} día${v === 1 ? "" : "s"}` : v === 0 ? "Hoy" : fCorta(c.fecha)) : "Sin fecha"}${c.ultimo ? ` · último contacto ${fCorta(c.ultimo)}` : ""}</span>
     ${q ? `<span class="chapa frio">⏳ ${enEtapa(c)} días en ${esc(c.etapa)}${c.desde ? "" : " (aprox.)"}</span>` : ""}${frio ? `<span class="chapa frio">Más de 7 días sin contacto</span>` : ""}
@@ -794,6 +812,17 @@ function pintarHoy() {
     ${pronto.length ? `<h3>Próximos 7 días</h3><div class="lista">${pronto.map(c => tarjetaCli(c)).join("")}</div>` : ""}`;
 }
 
+// Computador: soltar la tarjeta en otra columna hace lo mismo que cambiar la etapa en la lista (pide fecha o motivo cuando toca).
+let KBX = 0;
+function arrastrar(kb) {
+  let id = "", de = null;
+  const col = e => e.target.closest(".kcol"), limpia = () => kb.querySelectorAll(".encima,.va").forEach(x => x.classList.remove("encima", "va"));
+  kb.ondragstart = e => { const t = e.target.closest("[data-arr]"); if (!t) return; id = t.dataset.arr; de = col(e); e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", id); t.classList.add("va"); };
+  kb.ondragover = e => { const k = col(e); if (!id || !k) return; e.preventDefault(); kb.querySelectorAll(".encima").forEach(x => x !== k && x.classList.remove("encima")); if (k !== de) k.classList.add("encima"); };
+  kb.ondrop = e => { const k = col(e), x = id; e.preventDefault(); limpia(); id = ""; if (x && k && k !== de) mover(x, k.dataset.k); };
+  kb.ondragend = () => { id = ""; limpia(); };
+}
+
 // ---------- Clientes: pipeline, visitas y ofertas, colegas ----------
 function pintarClientes() {
   if (!CLAVE) return $("cliCuerpo").innerHTML = `<p class="vacio">Escribe el PIN para ver tus clientes.</p>`;
@@ -806,11 +835,13 @@ function pintarClientes() {
     // Una columna por etapa: se pasa de una a otra deslizando el dedo; los botones de arriba siguen sirviendo.
     $("cliCuerpo").innerHTML = `<div class="chips etapas" id="kbChips">${ETAPAS_TODAS.map(e => `<button class="chip" type="button" data-e="${e}" aria-pressed="${etapaVe === e}">${etq(e)} ${n(e)}${(m => m ? " · " + COP(m) : "")(sumaCom(xs.filter(c => c.etapa === e)))}</button>`).join("")}</div>
       <p class="ayuda desliza">← Desliza para cambiar de etapa →</p>
-      <div class="kanban" id="kb">${ETAPAS_TODAS.map(e => `<section class="kcol" data-k="${e}"><div class="lista">${orden(xs.filter(c => (c.etapa || "Por calificar") === e)) || `<p class="vacio">Nadie en ${esc(etq(e))}.</p>`}</div></section>`).join("")}</div>
+      <div class="kanban" id="kb">${ETAPAS_TODAS.map(e => `<section class="kcol" data-k="${e}"><div class="kh"><b>${etq(e)} · ${n(e)}</b><span>${(m => m ? COP(m) : "")(sumaCom(xs.filter(c => c.etapa === e)))}</span></div><div class="lista">${orden(xs.filter(c => (c.etapa || "Por calificar") === e)) || `<p class="vacio">Nadie en ${esc(etq(e))}.</p>`}</div></section>`).join("")}</div>
       <button class="nuevo" type="button" data-nuevo>➕ Cliente nuevo</button>`;
     const kb = $("kb"), i0 = Math.max(0, ETAPAS_TODAS.indexOf(etapaVe));
-    requestAnimationFrame(() => { kb.scrollLeft = i0 * kb.clientWidth; });
-    let tm; kb.onscroll = () => { clearTimeout(tm); tm = setTimeout(() => { const e = ETAPAS_TODAS[Math.round(kb.scrollLeft / kb.clientWidth)]; if (!e || e === etapaVe) return; etapaVe = e;
+    const pc = () => matchMedia("(min-width:1000px)").matches;
+    arrastrar(kb);
+    requestAnimationFrame(() => { kb.scrollLeft = pc() ? KBX : i0 * kb.clientWidth; });
+    let tm; kb.onscroll = () => { if (pc()) { KBX = kb.scrollLeft; return; } clearTimeout(tm); tm = setTimeout(() => { const e = ETAPAS_TODAS[Math.round(kb.scrollLeft / kb.clientWidth)]; if (!e || e === etapaVe) return; etapaVe = e;
       document.querySelectorAll("#kbChips [data-e]").forEach(b => { b.setAttribute("aria-pressed", b.dataset.e === e); if (b.dataset.e === e) b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); }); }, 80); };
   } else if (sub === "vis") {
     const xs = C.flatMap(c => c.pres.filter(p => ["Visita agendada", "Visitó", "Oferta"].includes(p.estado)).map(p => ({ c, p })))
@@ -867,6 +898,8 @@ async function cargarCRM() {
   catch (e) { $("vHoy").innerHTML = $("cliCuerpo").innerHTML = $("vOp").innerHTML = `<p class="vacio mal">${esc(e.message)}</p>`; }
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && cargado && Date.now() - cargado > 60000 && $("fi").hidden && $("nv").hidden && $("rq").hidden && $("co").hidden && $("mvd").hidden && $("re").hidden && $("vi").hidden) cargarCRM(); });
+// Abierta como app en el computador, empieza en el tablero de etapas.
+const ES_APP_PC = matchMedia("(display-mode: standalone)").matches && matchMedia("(min-width:1000px)").matches;
 function ir(v) { vista = v; ["Hoy", "Cli", "Op", "Prop"].forEach(x => $("v" + x).hidden = x.toLowerCase() !== v);
   document.querySelectorAll(".nav button").forEach(b => b.setAttribute("aria-current", b.dataset.v === v)); window.scrollTo(0, 0); }
 document.querySelector(".nav").onclick = e => { const b = e.target.closest("[data-v]"); if (b) ir(b.dataset.v); };
@@ -1294,6 +1327,9 @@ async function arrancar() {
   } catch (e) { $("lista").innerHTML = `<p class="vacio">No pude cargar las propiedades.</p>`; }
   sectores = [...new Set(P.map(p => p.sector).filter(Boolean))].sort();
   $("fSec").innerHTML = sectores.map(s => `<button class="chip" type="button" aria-pressed="false">${esc(s)}</button>`).join("");
+  if (ES_APP_PC) ir("cli");
+  // En el computador la ventana queda abierta: al volver a ella se actualiza con lo que se dijo por WhatsApp.
+  addEventListener("focus", () => document.dispatchEvent(new Event("visibilitychange")));
   pintar(); pintarCRM(); iniciarNombres();
 }
 arrancar();
